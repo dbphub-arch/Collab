@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DBPHUB Creator Circle — UAE Creator Membership</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   DESIGN SYSTEM — FUTURISTIC / COSMIC
+═══════════════════════════════════════ */
+:root {
+  --bg:          #04050F;
+  --bg2:         #07091A;
+  --surface:     rgba(8,11,28,.85);
+  --card:        rgba(10,14,35,.8);
+  --red:         #FF2D55;
+  --red-dim:     rgba(255,45,85,.18);
+  --red-glow:    rgba(255,45,85,.4);
+  --green:       #00FF9C;
+  --green-dim:   rgba(0,255,156,.13);
+  --green-glow:  rgba(0,255,156,.35);
+  --text:        #DCE8FF;
+  --text-muted:  rgba(180,200,255,.5);
+  --text-dim:    rgba(140,165,255,.28);
+  --border:      rgba(255,255,255,.06);
+  --border-hi:   rgba(255,255,255,.11);
+  --font:        'Space Grotesk','Inter',system-ui,sans-serif;
+  --mono:        'Space Mono','Courier New',monospace;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── SCANLINE OVERLAY ── */
+body::before{
+  content:'';
+  position:fixed;inset:0;z-index:9000;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.025) 3px,rgba(0,0,0,.025) 4px);
+  animation:scanMove 12s linear infinite;
+}
+@keyframes scanMove{0%{background-position:0 0}100%{background-position:0 120px}}
+
+/* ── CURSOR GLOW ── */
+#cg{
+  position:fixed;width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,45,85,.06),transparent 65%);
+  pointer-events:none;z-index:8999;
+  transform:translate(-50%,-50%);
+  transition:left .16s ease,top .16s ease;
+}
+
+/* ═══════════ NAV ═══════════ */
+nav{
+  position:fixed;top:20px;left:50%;transform:translateX(-50%);
+  z-index:2000;
+  display:flex;align-items:center;gap:8px;
+  padding:8px 8px 8px 20px;
+  background:rgba(4,5,15,.82);
+  backdrop-filter:blur(28px) saturate(1.6);
+  border:1px solid var(--border-hi);
+  border-radius:999px;
+  box-shadow:0 0 0 1px rgba(255,45,85,.08),0 24px 60px rgba(0,0,0,.7);
+  transition:all .4s cubic-bezier(.23,1,.32,1);
+  white-space:nowrap;
+}
+nav::before{
+  content:'';position:absolute;top:-1px;left:20%;right:20%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--red),var(--green),transparent);
+  opacity:.45;
+}
+nav.scrolled{
+  top:12px;
+  background:rgba(4,5,15,.96);
+  box-shadow:0 0 0 1px rgba(255,45,85,.18),0 28px 70px rgba(0,0,0,.85),0 0 60px rgba(255,45,85,.04);
+}
+.nav-logo{
+  display:flex;align-items:center;gap:10px;
+  text-decoration:none;color:var(--text);
+  font-weight:700;font-size:14px;letter-spacing:.02em;
+}
+.nav-logo-icon{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--red),#9A1B2E);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:900;color:#fff;letter-spacing:-.03em;
+  box-shadow:0 0 22px rgba(255,45,85,.45);
+}
+.nav-links{display:flex;gap:2px;margin:0 6px}
+.nav-links a{
+  padding:9px 14px;border-radius:999px;
+  font-size:12px;font-weight:500;
+  color:var(--text-muted);text-decoration:none;
+  letter-spacing:.04em;transition:all .2s;
+}
+.nav-links a:hover{background:rgba(255,255,255,.06);color:var(--text)}
+.nav-cta{
+  padding:11px 22px;border-radius:999px;
+  background:linear-gradient(135deg,var(--red),#C22240);
+  color:#fff;font-weight:700;font-size:11px;
+  letter-spacing:.09em;text-transform:uppercase;
+  text-decoration:none;border:none;cursor:pointer;
+  transition:all .3s cubic-bezier(.23,1,.32,1);
+  box-shadow:0 0 22px rgba(255,45,85,.32);
+  position:relative;overflow:hidden;
+}
+.nav-cta::after{
+  content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);
+  transition:left .5s;
+}
+.nav-cta:hover{box-shadow:0 0 44px rgba(255,45,85,.55);transform:translateY(-1px)}
+.nav-cta:hover::after{left:100%}
+
+/* ═══════════ HERO ═══════════ */
+#hero{
+  position:relative;min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:148px 64px 100px;overflow:hidden;isolation:isolate;
+}
+#hero-canvas{position:absolute;inset:0;z-index:0}
+
+.hero-grid{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,45,85,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,45,85,.035) 1px,transparent 1px);
+  background-size:58px 58px;
+  mask-image:radial-gradient(ellipse 80% 90% at 50% 50%,black,transparent 88%);
+}
+
+.hero-orb{
+  position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:1;
+}
+.orb1{width:640px;height:640px;background:rgba(255,45,85,.1);top:-140px;right:-60px;animation:orbDrift 18s ease-in-out infinite alternate}
+.orb2{width:420px;height:420px;background:rgba(0,255,156,.07);bottom:-120px;right:220px;animation:orbDrift 22s 2s ease-in-out infinite alternate-reverse}
+@keyframes orbDrift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-30px,28px) scale(1.08)}}
+
+.hero-content{position:relative;z-index:2}
+
+/* eyebrow */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:8px 18px;border-radius:999px;
+  border:1px solid rgba(0,255,156,.22);
+  background:rgba(0,255,156,.05);
+  font-family:var(--mono);font-size:10px;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--green);
+  margin-bottom:38px;
+  box-shadow:0 0 24px rgba(0,255,156,.09);
+  animation:riseIn .9s cubic-bezier(.23,1,.32,1) both;
+}
+.eyebrow-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--green);box-shadow:0 0 10px var(--green);
+  animation:dotPulse 2s infinite;
+}
+@keyframes dotPulse{0%,100%{opacity:1;box-shadow:0 0 8px var(--green)}50%{opacity:.4;box-shadow:0 0 18px var(--green)}}
+
+/* title */
+.hero-title{
+  font-size:clamp(54px,8.5vw,120px);
+  font-weight:800;line-height:.9;
+  letter-spacing:-.05em;
+  color:var(--text);max-width:940px;
+  margin-bottom:32px;
+  animation:riseIn .9s .07s cubic-bezier(.23,1,.32,1) both;
+}
+.hero-title-em{
+  display:block;
+  background:linear-gradient(135deg,var(--red) 0%,#FF7090 44%,var(--green) 100%);
+  background-size:220% 220%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:gradShift 6s ease infinite,riseIn .9s .12s cubic-bezier(.23,1,.32,1) both;
+  filter:drop-shadow(0 0 36px rgba(255,45,85,.28));
+}
+@keyframes gradShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* glitch effect on hover */
+.glitch{position:relative;display:inline}
+.glitch::before,.glitch::after{
+  content:attr(data-text);position:absolute;inset:0;opacity:0;
+}
+.glitch::before{color:var(--red);animation:glitch1 6s infinite}
+.glitch::after{color:var(--green);animation:glitch2 6s .4s infinite}
+@keyframes glitch1{0%,92%,100%{opacity:0;transform:translate(0)}93%{opacity:.7;transform:translate(-3px,2px);clip-path:polygon(0 18%,100% 18%,100% 32%,0 32%)}94%{opacity:0;transform:translate(3px,-2px)}95%{opacity:.7;transform:translate(-2px,0);clip-path:polygon(0 60%,100% 60%,100% 72%,0 72%)}96%{opacity:0}}
+@keyframes glitch2{0%,89%,100%{opacity:0;transform:translate(0)}90%{opacity:.5;transform:translate(3px,-1px);clip-path:polygon(0 40%,100% 40%,100% 52%,0 52%)}91%{opacity:0}}
+
+.hero-sub{
+  font-size:clamp(15px,1.4vw,18px);line-height:1.72;
+  color:var(--text-muted);max-width:500px;margin-bottom:46px;
+  animation:riseIn .9s .18s cubic-bezier(.23,1,.32,1) both;
+}
+
+.hero-actions{
+  display:flex;align-items:center;gap:16px;margin-bottom:68px;
+  animation:riseIn .9s .24s cubic-bezier(.23,1,.32,1) both;
+}
+
+/* ── BUTTONS ── */
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:16px 38px;border-radius:999px;
+  background:linear-gradient(135deg,var(--red),#C22240);
+  color:#fff;font-weight:700;font-size:12px;
+  letter-spacing:.1em;text-transform:uppercase;
+  text-decoration:none;border:none;cursor:pointer;
+  position:relative;overflow:hidden;
+  transition:all .35s cubic-bezier(.23,1,.32,1);
+  box-shadow:0 0 32px rgba(255,45,85,.38),0 5px 0 rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16);
+}
+.btn-primary::before{
+  content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);
+  transition:left .55s;
+}
+.btn-primary:hover{box-shadow:0 0 65px rgba(255,45,85,.6),0 12px 36px rgba(255,45,85,.28);transform:translateY(-3px)}
+.btn-primary:hover::before{left:100%}
+
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:16px 28px;border-radius:999px;
+  border:1px solid var(--border-hi);
+  background:rgba(255,255,255,.04);
+  color:var(--text-muted);font-weight:600;font-size:12px;
+  letter-spacing:.08em;text-transform:uppercase;
+  text-decoration:none;
+  transition:all .3s;backdrop-filter:blur(8px);
+}
+.btn-ghost:hover{border-color:rgba(255,255,255,.24);color:var(--text);background:rgba(255,255,255,.08)}
+
+/* ── HERO STATS HUD ── */
+.hero-stats{
+  display:flex;align-items:stretch;
+  width:fit-content;max-width:100%;
+  background:rgba(7,9,22,.85);
+  border:1px solid var(--border-hi);border-radius:18px;
+  overflow:hidden;backdrop-filter:blur(22px);
+  box-shadow:0 0 0 1px rgba(0,255,156,.06),inset 0 1px 0 rgba(255,255,255,.05);
+  animation:riseIn .9s .3s cubic-bezier(.23,1,.32,1) both;
+}
+.hstat{padding:18px 28px;position:relative}
+.hstat+.hstat{border-left:1px solid var(--border)}
+.hstat::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:1.5px;
+  background:linear-gradient(90deg,var(--red),var(--green));
+  opacity:0;transition:opacity .3s;
+}
+.hstat:hover::after{opacity:.9}
+.hstat-val{
+  font-family:var(--mono);font-size:clamp(18px,2.4vw,30px);
+  font-weight:700;color:var(--text);letter-spacing:-.03em;line-height:1;
+}
+.hstat-val span{color:var(--red)}
+.hstat-label{
+  font-size:9px;font-weight:500;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--text-dim);margin-top:7px;
+}
+
+/* ── FLOATING HOLO CARDS ── */
+.hero-cards{
+  position:absolute;right:64px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:14px;z-index:3;
+}
+.holo-card{
+  width:272px;padding:22px 24px;border-radius:22px;
+  background:rgba(6,9,26,.88);
+  border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(22px);
+  position:relative;overflow:hidden;
+  transition:all .45s cubic-bezier(.23,1,.32,1);
+}
+.holo-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,45,85,.1),transparent 45%,rgba(0,255,156,.07));
+  opacity:0;transition:opacity .4s;
+}
+.holo-card:hover{
+  border-color:rgba(255,45,85,.28);
+  box-shadow:0 22px 70px rgba(0,0,0,.65),0 0 50px rgba(255,45,85,.14);
+}
+.holo-card:hover::before{opacity:1}
+.holo-card-bar{width:100%;height:2px;border-radius:2px;margin-bottom:16px}
+.hc-red{background:linear-gradient(90deg,var(--red),transparent)}
+.hc-green{background:linear-gradient(90deg,var(--green),transparent)}
+.hc-white{background:linear-gradient(90deg,rgba(255,255,255,.4),transparent)}
+.holo-tag{
+  font-family:var(--mono);font-size:9px;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--text-dim);margin-bottom:8px;
+}
+.holo-name{font-size:14px;font-weight:700;color:var(--text)}
+.holo-sub{font-size:12px;color:var(--text-muted);margin-top:2px}
+.holo-val{
+  font-family:var(--mono);font-size:26px;font-weight:700;
+  color:var(--red);margin-top:12px;letter-spacing:-.03em;
+}
+.holo-note{font-size:11px;color:var(--text-dim);margin-top:3px}
+.holo-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 10px;border-radius:999px;
+  background:rgba(0,255,156,.08);
+  border:1px solid rgba(0,255,156,.18);
+  font-family:var(--mono);font-size:9px;letter-spacing:.1em;
+  color:var(--green);margin-top:10px;
+}
+.holo-badge-dot{width:4px;height:4px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:dotPulse 1.8s infinite}
+
+.holo-card:nth-child(1){animation:floatA 5s ease-in-out infinite}
+.holo-card:nth-child(2){margin-left:30px;animation:floatB 6.5s ease-in-out infinite}
+.holo-card:nth-child(3){animation:floatA 7.5s .6s ease-in-out infinite}
+@keyframes floatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+@keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ── TICKER ── */
+.ticker{
+  overflow:hidden;
+  background:var(--bg2);
+  border-top:1px solid rgba(255,45,85,.13);
+  border-bottom:1px solid rgba(255,45,85,.13);
+  padding:18px 0;
+  transform:rotate(-1.2deg) scaleX(1.05);
+  margin:18px 0 30px;
+  box-shadow:0 0 80px rgba(255,45,85,.07);
+}
+.ticker-track{display:flex;animation:tickerAnim 26s linear infinite;white-space:nowrap}
+.ticker-item{
+  display:inline-flex;align-items:center;gap:14px;padding:0 38px;
+  font-family:var(--mono);font-size:10px;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(255,255,255,.44);
+}
+.ticker-dot{width:4px;height:4px;border-radius:50%;background:var(--red);box-shadow:0 0 7px var(--red);flex-shrink:0}
+@keyframes tickerAnim{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ═══════════ SECTION SYSTEM ═══════════ */
+.sec{padding:120px 64px;position:relative}
+.sec-dark{padding:120px 64px;background:var(--bg2);position:relative}
+.sec-darker{padding:120px 64px;background:#030409;position:relative}
+
+/* Section label */
+.sec-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--red);margin-bottom:16px;
+}
+.sec-tag::before{content:'';width:22px;height:1px;background:var(--red);box-shadow:0 0 7px var(--red)}
+.sec-tag.g{color:var(--green)}
+.sec-tag.g::before{background:var(--green);box-shadow:0 0 7px var(--green)}
+
+/* Section heading */
+.sec-h{
+  font-size:clamp(36px,5vw,76px);font-weight:800;
+  line-height:.93;letter-spacing:-.045em;
+  color:var(--text);max-width:880px;margin-bottom:16px;
+}
+.sec-h em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--red),#FF7090);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px rgba(255,45,85,.24));
+}
+.sec-h.g em{
+  background:linear-gradient(135deg,var(--green),#00C47A);
+  filter:drop-shadow(0 0 22px rgba(0,255,156,.22));
+}
+.sec-body{
+  font-size:clamp(15px,1.2vw,17px);line-height:1.76;
+  color:var(--text-muted);max-width:580px;
+}
+
+/* ═══════════ BENEFITS ═══════════ */
+.benefits-list{
+  margin-top:72px;
+  display:flex;flex-direction:column;gap:1px;
+  border:1px solid var(--border-hi);border-radius:28px;
+  overflow:hidden;background:var(--border);
+}
+.brow{
+  display:grid;grid-template-columns:100px 1fr 290px;
+  background:rgba(7,9,24,.92);
+  position:relative;overflow:hidden;
+  transition:all .32s cubic-bezier(.23,1,.32,1);
+}
+.brow::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,var(--red),var(--green));
+  box-shadow:0 0 10px rgba(255,45,85,.4);
+  transform:scaleY(0);transform-origin:top;
+  transition:transform .42s cubic-bezier(.23,1,.32,1);
+}
+.brow::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(255,45,85,.025),transparent 55%);
+  opacity:0;transition:opacity .3s;
+}
+.brow:hover{background:rgba(11,15,36,.95)}
+.brow:hover::before{transform:scaleY(1)}
+.brow:hover::after{opacity:1}
+.brow-num{
+  font-family:var(--mono);font-size:11px;font-weight:700;
+  color:var(--red);letter-spacing:.05em;
+  padding:40px 0 40px 40px;
+  align-self:stretch;display:flex;align-items:center;
+}
+.brow-body{padding:40px 40px 40px 0}
+.brow-title{
+  font-size:clamp(17px,1.8vw,22px);font-weight:700;
+  color:var(--text);margin-bottom:8px;letter-spacing:-.025em;
+}
+.brow-desc{font-size:14px;color:var(--text-muted);line-height:1.72;max-width:520px}
+.brow-right{
+  padding:40px;border-left:1px solid var(--border);
+  align-self:stretch;display:flex;flex-direction:column;justify-content:center;
+}
+.brow-val{
+  font-family:var(--mono);font-size:clamp(22px,2.6vw,32px);
+  font-weight:700;color:var(--green);letter-spacing:-.04em;
+  text-shadow:0 0 22px rgba(0,255,156,.32);
+}
+.brow-val-label{
+  font-size:10px;font-weight:500;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--text-dim);margin-top:5px;
+}
+
+/* ═══════════ HOW IT WORKS ═══════════ */
+.how-steps{margin-top:72px;position:relative}
+.how-steps::before{
+  content:'';position:absolute;left:28px;top:0;bottom:0;width:1px;
+  background:linear-gradient(180deg,transparent,var(--red) 20%,var(--green) 80%,transparent);
+  box-shadow:0 0 12px rgba(255,45,85,.25);
+}
+.how-step{
+  display:grid;grid-template-columns:58px 1fr;
+  padding:44px 0;border-bottom:1px solid var(--border);
+  position:relative;
+  transition:padding-left .3s cubic-bezier(.23,1,.32,1);
+}
+.how-step:last-child{border-bottom:none}
+.how-step:first-child{padding-top:0}
+.how-step:hover{padding-left:10px}
+.how-num{
+  width:46px;height:46px;border-radius:50%;
+  background:rgba(7,9,24,.9);
+  border:1px solid var(--red);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:11px;font-weight:700;
+  color:var(--red);letter-spacing:.04em;
+  box-shadow:0 0 18px rgba(255,45,85,.2),inset 0 0 10px rgba(255,45,85,.05);
+  transition:all .3s;flex-shrink:0;margin-top:2px;
+}
+.how-step:hover .how-num{
+  background:var(--red);color:#fff;
+  box-shadow:0 0 32px rgba(255,45,85,.55);
+}
+.how-title{font-size:clamp(18px,1.8vw,23px);font-weight:700;color:var(--text);margin-bottom:10px;letter-spacing:-.025em}
+.how-desc{font-size:15px;color:var(--text-muted);line-height:1.72;max-width:620px}
+
+/* ═══════════ PRICING ═══════════ */
+.pricing-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:16px;margin-top:72px;perspective:1300px;
+}
+.price-card{
+  border-radius:26px;padding:38px;
+  background:rgba(7,9,24,.9);
+  border:1px solid var(--border-hi);
+  display:flex;flex-direction:column;
+  position:relative;overflow:hidden;
+  transition:all .42s cubic-bezier(.23,1,.32,1);
+}
+.price-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--border-hi),transparent);
+  transition:background .4s;
+}
+.price-card:hover{
+  border-color:rgba(255,45,85,.28);
+  transform:translateY(-9px);
+  box-shadow:0 36px 90px rgba(0,0,0,.55),0 0 50px rgba(255,45,85,.1);
+}
+.price-card:hover::before{background:linear-gradient(90deg,transparent,var(--red),transparent)}
+.price-card.feat{
+  background:linear-gradient(160deg,#120916,#0B0620,#071120);
+  border-color:rgba(255,45,85,.28);
+}
+.price-card.feat::before{
+  background:linear-gradient(90deg,var(--red),var(--green),var(--red));
+  background-size:200%;animation:borderSlide 3.5s linear infinite;
+}
+@keyframes borderSlide{0%{background-position:0%}100%{background-position:200%}}
+.price-card.feat:hover{box-shadow:0 36px 90px rgba(0,0,0,.65),0 0 70px rgba(255,45,85,.22)}
+
+.pc-plan{
+  font-family:var(--mono);font-size:9px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:20px;
+}
+.feat .pc-plan{color:rgba(255,45,85,.75)}
+.pc-price{
+  font-family:var(--mono);font-size:54px;font-weight:700;
+  line-height:1;letter-spacing:-.06em;color:var(--text);margin-bottom:4px;
+}
+.feat .pc-price{color:var(--red);text-shadow:0 0 36px rgba(255,45,85,.42)}
+.pc-price span{font-size:18px;font-weight:400;color:var(--text-dim);letter-spacing:0}
+.pc-desc{font-size:13px;color:var(--text-muted);line-height:1.62;margin-top:12px;margin-bottom:24px}
+.pc-div{height:1px;background:var(--border);margin-bottom:24px}
+.feat .pc-div{background:rgba(255,255,255,.07)}
+.pc-feats{display:flex;flex-direction:column;gap:12px;flex:1;margin-bottom:28px}
+.pc-feat{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-muted)}
+.feat .pc-feat{color:rgba(180,200,255,.6)}
+.pc-dot{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 7px var(--green);flex-shrink:0}
+.pc-btn{
+  display:block;text-align:center;text-decoration:none;
+  padding:13px;border-radius:14px;
+  font-family:var(--mono);font-size:11px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--border-hi);
+  background:rgba(255,255,255,.04);color:var(--text-muted);
+  transition:all .32s cubic-bezier(.23,1,.32,1);
+}
+.pc-btn:hover{background:rgba(255,45,85,.1);border-color:rgba(255,45,85,.38);color:var(--red);box-shadow:0 0 24px rgba(255,45,85,.14)}
+.feat .pc-btn{background:linear-gradient(135deg,var(--red),#C22240);border-color:transparent;color:#fff;box-shadow:0 0 32px rgba(255,45,85,.32)}
+.feat .pc-btn:hover{box-shadow:0 0 55px rgba(255,45,85,.55);transform:translateY(-2px)}
+
+/* ═══════════ WHY DBPHUB ═══════════ */
+.why-sec{
+  padding:120px 64px;
+  background:#030409;position:relative;overflow:hidden;
+}
+.why-grid-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,45,85,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,45,85,.028) 1px,transparent 1px);
+  background-size:50px 50px;
+}
+.why-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:1}
+.why-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.why-card{
+  padding:26px;border-radius:22px;
+  background:rgba(8,11,28,.82);
+  border:1px solid var(--border-hi);
+  transition:all .38s cubic-bezier(.23,1,.32,1);
+  position:relative;overflow:hidden;
+}
+.why-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,var(--red),transparent);opacity:0;transition:opacity .3s;
+}
+.why-card:hover{
+  background:rgba(12,16,38,.92);border-color:rgba(255,45,85,.18);
+  transform:translateY(-7px);
+  box-shadow:0 18px 55px rgba(0,0,0,.55),0 0 36px rgba(255,45,85,.08);
+}
+.why-card:hover::before{opacity:1}
+.why-ico{font-size:26px;margin-bottom:12px}
+.why-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:7px}
+.why-body{font-size:12px;color:var(--text-muted);line-height:1.68}
+
+/* ═══════════ FORM ═══════════ */
+.reg-sec{padding:120px 64px;background:var(--bg);position:relative}
+.reg-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:80px;margin-top:72px;align-items:start}
+
+.reg-bullets{margin-top:36px;display:flex;flex-direction:column;gap:20px}
+.reg-b{display:flex;gap:14px;align-items:flex-start}
+.reg-ico{
+  width:40px;height:40px;border-radius:11px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+  background:rgba(255,45,85,.07);
+  border:1px solid rgba(255,45,85,.14);
+}
+.reg-t{font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px}
+.reg-d{font-size:12px;color:var(--text-muted);line-height:1.67}
+
+.fcard{
+  background:rgba(7,9,24,.97);
+  border:1px solid var(--border-hi);
+  border-radius:28px;padding:46px;
+  position:relative;overflow:hidden;
+  box-shadow:0 32px 90px rgba(0,0,0,.55);
+}
+.fcard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,var(--red),var(--green));
+}
+.fc-t{font-size:24px;font-weight:800;color:var(--text);letter-spacing:-.03em;margin-bottom:4px}
+.fc-s{font-size:13px;color:var(--text-muted);margin-bottom:32px;line-height:1.62}
+
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fgg{display:flex;flex-direction:column;gap:6px}
+.fgg.full{grid-column:1/-1}
+.fl{
+  font-family:var(--mono);font-size:10px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);
+}
+
+input,select,textarea{
+  width:100%;padding:12px 16px;
+  border:1px solid var(--border-hi);border-radius:12px;
+  background:rgba(4,6,18,.85);color:var(--text);
+  font-family:var(--font);font-size:14px;
+  outline:none;transition:all .26s;appearance:none;
+}
+input::placeholder,textarea::placeholder{color:var(--text-dim)}
+input:focus,select:focus,textarea:focus{
+  border-color:rgba(255,45,85,.4);
+  box-shadow:0 0 0 3px rgba(255,45,85,.08),0 0 22px rgba(255,45,85,.05);
+  background:rgba(7,9,26,.92);
+}
+select option{background:#050610}
+textarea{resize:vertical;min-height:82px}
+
+.ckg{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:13px 16px;border:1px solid var(--border-hi);border-radius:13px;
+  background:rgba(4,6,18,.6);cursor:pointer;transition:all .22s;
+}
+.ckg:hover{border-color:rgba(255,45,85,.3);background:rgba(255,45,85,.03)}
+.ckg input[type=checkbox]{width:16px;height:16px;min-width:16px;padding:0;accent-color:var(--red);margin-top:1px}
+.ckg-l{font-size:13px;color:var(--text-muted);line-height:1.58}
+.ckg-l strong{color:var(--text);font-weight:600}
+
+.pay-row{
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(4,6,18,.65);border:1px solid var(--border-hi);border-radius:14px;padding:17px 20px;
+}
+.pay-amt{font-family:var(--mono);font-size:30px;font-weight:700;color:var(--text);letter-spacing:-.04em}
+.pay-sub{font-size:11px;color:var(--text-dim)}
+.pay-badge{
+  padding:6px 14px;border-radius:999px;
+  background:rgba(255,45,85,.09);border:1px solid rgba(255,45,85,.2);
+  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--red);
+}
+
+.stripe-ph{
+  border:1px dashed rgba(255,255,255,.08);border-radius:14px;
+  padding:28px;text-align:center;margin-top:14px;background:rgba(4,6,18,.35);
+}
+.stripe-ph strong{display:block;font-size:13px;font-weight:700;color:var(--text-muted);margin-bottom:4px}
+.stripe-ph p{font-size:12px;color:var(--text-dim);line-height:1.62}
+
+.sub-btn{
+  width:100%;padding:17px;border-radius:14px;margin-top:22px;
+  background:linear-gradient(135deg,var(--red),#C22240);
+  color:#fff;font-family:var(--mono);font-size:12px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:all .38s cubic-bezier(.23,1,.32,1);
+  position:relative;overflow:hidden;
+  box-shadow:0 0 32px rgba(255,45,85,.32);
+}
+.sub-btn::after{
+  content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);
+  transition:left .55s;
+}
+.sub-btn:hover{box-shadow:0 0 65px rgba(255,45,85,.55);transform:translateY(-2px)}
+.sub-btn:hover::after{left:100%}
+.fnote{font-size:11px;color:var(--text-dim);text-align:center;margin-top:14px;line-height:1.72}
+.fnote a{color:var(--red);text-decoration:none}
+.fnote a:hover{text-decoration:underline}
+
+/* success */
+.succ-v{display:none;text-align:center;padding:18px 0}
+.succ-v.show{display:block}
+.fi.gone{display:none}
+.succ-ico{
+  width:72px;height:72px;border-radius:50%;
+  background:rgba(0,255,156,.09);border:1px solid rgba(0,255,156,.28);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 22px;font-size:32px;
+  box-shadow:0 0 32px rgba(0,255,156,.2);
+}
+.succ-t{font-size:26px;font-weight:800;color:var(--text);margin-bottom:10px;letter-spacing:-.03em}
+.succ-b{font-size:14px;color:var(--text-muted);line-height:1.72;max-width:340px;margin:0 auto}
+.succ-card{
+  background:rgba(4,6,18,.8);border:1px solid var(--border-hi);
+  border-radius:18px;padding:24px;margin:24px 0;text-align:left;
+}
+.sc-l{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px}
+.sc-t{font-size:18px;font-weight:700;color:var(--text);margin-bottom:4px}
+.sc-s{font-size:13px;color:var(--text-muted);line-height:1.62}
+.wa-btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;padding:14px;border-radius:13px;text-decoration:none;
+  background:rgba(0,255,156,.09);border:1px solid rgba(0,255,156,.22);
+  color:var(--green);font-family:var(--mono);font-size:11px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .3s;
+}
+.wa-btn:hover{background:rgba(0,255,156,.14);box-shadow:0 0 32px rgba(0,255,156,.15);transform:translateY(-2px)}
+
+/* ═══════════ FAQ ═══════════ */
+.faq-list{
+  margin-top:66px;
+  border:1px solid var(--border-hi);border-radius:26px;overflow:hidden;
+}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-item:last-child{border-bottom:none}
+.faq-q-row{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:28px 38px;cursor:pointer;
+  background:rgba(7,9,24,.92);transition:background .2s;
+}
+.faq-q-row:hover{background:rgba(11,14,32,.95)}
+.faq-q-text{font-size:16px;font-weight:600;color:var(--text);letter-spacing:-.015em}
+.faq-icon{font-family:var(--mono);font-size:20px;color:var(--text-dim);flex-shrink:0;transition:all .32s}
+.faq-item.open .faq-icon{transform:rotate(45deg);color:var(--red)}
+.faq-a-body{
+  max-height:0;overflow:hidden;
+  background:rgba(7,9,24,.92);
+  transition:max-height .42s cubic-bezier(.23,1,.32,1);
+}
+.faq-item.open .faq-a-body{max-height:220px}
+.faq-a-inner{padding:0 38px 28px;font-size:14px;color:var(--text-muted);line-height:1.77}
+
+/* ═══════════ FOOTER CTA ═══════════ */
+.ftcta{
+  padding:130px 64px;text-align:center;
+  background:var(--bg);position:relative;overflow:hidden;
+}
+.ftcta::before{
+  content:'';position:absolute;left:50%;top:50%;
+  width:min(82vw,920px);aspect-ratio:1;border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(255,45,85,.06),transparent 64%);
+  pointer-events:none;
+}
+.ftcta::after{
+  content:'';position:absolute;left:50%;bottom:0;
+  width:1px;height:80px;
+  background:linear-gradient(transparent,var(--red));
+  transform:translateX(-50%);
+  box-shadow:0 0 12px var(--red);
+}
+.ftcta-actions{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:46px}
+
+/* ═══════════ FOOTER ═══════════ */
+footer{
+  background:#030409;border-top:1px solid var(--border);
+  padding:34px 64px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.ft-brand{font-size:15px;font-weight:700;color:var(--text);letter-spacing:-.01em}
+.ft-brand span{color:var(--red)}
+.ft-mid{font-size:12px;color:var(--text-dim);text-align:center}
+.ft-links{display:flex;gap:20px}
+.ft-links a{font-size:12px;color:var(--text-dim);text-decoration:none;transition:color .2s}
+.ft-links a:hover{color:var(--text)}
+
+/* ═══════════ REVEAL ═══════════ */
+@keyframes riseIn{from{opacity:0;transform:translateY(36px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+.rv{opacity:0;transform:translateY(36px);filter:blur(5px);transition:opacity .85s cubic-bezier(.23,1,.32,1),transform .85s cubic-bezier(.23,1,.32,1),filter .85s cubic-bezier(.23,1,.32,1)}
+.rv.on{opacity:1;transform:none;filter:blur(0)}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
+
+/* ═══════════ RESPONSIVE ═══════════ */
+@media(max-width:1100px){
+  .hero-cards{display:none}
+  #hero{padding:130px 36px 90px}
+}
+@media(max-width:900px){
+  nav{left:14px;right:14px;transform:none;width:calc(100% - 28px);top:12px}
+  .nav-links{display:none}
+  .sec,.sec-dark,.sec-darker,.why-sec,.reg-sec{padding:80px 24px}
+  .why-inner,.reg-grid{grid-template-columns:1fr;gap:40px}
+  .pricing-grid{grid-template-columns:1fr}
+  .brow{grid-template-columns:70px 1fr}.brow-right{display:none}
+  .ftcta{padding:80px 24px}.ftcta-actions{flex-direction:column;align-items:center}
+  footer{flex-direction:column;gap:14px;text-align:center;padding:24px}
+  .ft-links{justify-content:center}
+  .why-cards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  #hero{padding:118px 20px 70px}
+  .hero-title{font-size:48px}
+  .hero-actions{flex-direction:column;align-items:flex-start}
+  .hero-stats{flex-direction:column;border-radius:16px}
+  .hstat+.hstat{border-left:none;border-top:1px solid var(--border)}
+  .sec-h{font-size:36px}
+  .fg{grid-template-columns:1fr}
+  .fcard{padding:28px 20px}
+  .why-cards{grid-template-columns:1fr}
+  .faq-q-row{padding:22px 24px}.faq-a-inner{padding:0 24px 22px}
+}
+</style>
+</head>
+<body>
+
+<div id="cg"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">DB</div>
+    DBPHUB
+  </a>
+  <div class="nav-links">
+    <a href="#benefits">Benefits</a>
+    <a href="#how">Process</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a href="#register" class="nav-cta">Secure Your Spot</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-grid"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+
+  <div class="hero-content">
+    <div class="eyebrow">
+      <span class="eyebrow-dot"></span>
+      UAE Creators · 100 Spots · Permit-Verified
+    </div>
+
+    <h1 class="hero-title">
+      <span class="glitch" data-text="Create. Tag.">Create. Tag.</span><br>
+      <span class="hero-title-em">Get Paid.</span>
+    </h1>
+
+    <p class="hero-sub">A closed, permit-verified network of 100 UAE influencers. Earn AED 150–300 per post, access barter campaigns, and route brand deals through DBPHUB — a RAKEZ-licensed AI marketing agency.</p>
+
+    <div class="hero-actions">
+      <a href="#register" class="btn-primary">
+        Secure Your Spot
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#how" class="btn-ghost">
+        How it works
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 3l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-val">150<span>–300</span></div><div class="hstat-label">AED per post</div></div>
+      <div class="hstat"><div class="hstat-val">100</div><div class="hstat-label">Total spots</div></div>
+      <div class="hstat"><div class="hstat-val">0</div><div class="hstat-label">Min followers</div></div>
+      <div class="hstat"><div class="hstat-val">399</div><div class="hstat-label">AED / year</div></div>
+    </div>
+  </div>
+
+  <!-- floating holo cards -->
+  <div class="hero-cards">
+    <div class="holo-card">
+      <div class="holo-card-bar hc-red"></div>
+      <div class="holo-tag">Active Member</div>
+      <div class="holo-name">@sarah_uae</div>
+      <div class="holo-sub">Lifestyle · Food · UAE</div>
+      <div class="holo-val">AED 300</div>
+      <div class="holo-note">Last post payout</div>
+      <div class="holo-badge"><span class="holo-badge-dot"></span>Live</div>
+    </div>
+    <div class="holo-card">
+      <div class="holo-card-bar hc-green"></div>
+      <div class="holo-tag">This Month</div>
+      <div class="holo-name">@mike_dxb · 3 posts</div>
+      <div class="holo-sub">Business · Finance</div>
+      <div class="holo-val" style="color:var(--green);text-shadow:0 0 22px rgba(0,255,156,.4)">AED 750</div>
+      <div class="holo-note">Total earned</div>
+    </div>
+    <div class="holo-card">
+      <div class="holo-card-bar hc-white"></div>
+      <div class="holo-tag">Permit Verified</div>
+      <div class="holo-name">UAE Advertiser Permit ✓</div>
+      <div class="holo-sub">Media Council · 2026 compliant</div>
+      <div style="margin-top:14px;font-size:11px;color:var(--text-dim)">Managed under RAKEZ<br>Licences 17008831 & 17008832</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item"><span class="ticker-dot"></span>AED 150–300 Per Post</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>100 Creator Spots</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Permit-Verified Network</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Barter Campaigns</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Brand Deal Payouts</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>RAKEZ Licensed Agency</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>No Minimum Followers</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>AI-Powered Marketing</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>AED 150–300 Per Post</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>100 Creator Spots</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Permit-Verified Network</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Barter Campaigns</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Brand Deal Payouts</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>RAKEZ Licensed Agency</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>No Minimum Followers</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>AI-Powered Marketing</span>
+  </div>
+</div>
+
+<!-- ═══ BENEFITS ═══ -->
+<section class="sec" id="benefits">
+  <div class="sec-tag rv">Member Benefits</div>
+  <h2 class="sec-h rv d1">What you <em>get.</em></h2>
+  <div class="benefits-list rv d2">
+    <div class="brow">
+      <div class="brow-num">01</div>
+      <div class="brow-body">
+        <div class="brow-title">Fixed Pay Per Post</div>
+        <div class="brow-desc">Every approved post tagging @DBPHUB earns a fixed AED payment. No complicated metrics, no follower thresholds — just create content and tag us.</div>
+      </div>
+      <div class="brow-right"><div class="brow-val">AED 150–300</div><div class="brow-val-label">Per approved post</div></div>
+    </div>
+    <div class="brow">
+      <div class="brow-num">02</div>
+      <div class="brow-body">
+        <div class="brow-title">Barter Campaigns</div>
+        <div class="brow-desc">Access curated barter campaigns from DBPHUB partner brands. Receive products, services, or experiences in exchange for quality posts.</div>
+      </div>
+      <div class="brow-right"><div class="brow-val">Curated</div><div class="brow-val-label">Partner brand deals</div></div>
+    </div>
+    <div class="brow">
+      <div class="brow-num">03</div>
+      <div class="brow-body">
+        <div class="brow-title">Brand Deal Payouts</div>
+        <div class="brow-desc">Route your own brand relationships through the DBPHUB network. Earn payouts — structure determined per project based on DBPHUB's involvement.</div>
+      </div>
+      <div class="brow-right"><div class="brow-val">Per project</div><div class="brow-val-label">Payout determined</div></div>
+    </div>
+    <div class="brow">
+      <div class="brow-num">04</div>
+      <div class="brow-body">
+        <div class="brow-title">AI Creative Support</div>
+        <div class="brow-desc">Access AI-powered caption tools, creative briefs, and campaign templates — powered by DBPHUB's marketing automation stack.</div>
+      </div>
+      <div class="brow-right"><div class="brow-val">AI-First</div><div class="brow-val-label">Creative tools</div></div>
+    </div>
+    <div class="brow">
+      <div class="brow-num">05</div>
+      <div class="brow-body">
+        <div class="brow-title">Exclusive Closed Network</div>
+        <div class="brow-desc">100 permits-verified UAE creators maximum. Access campaigns before anyone outside the circle and connect with fellow members.</div>
+      </div>
+      <div class="brow-right"><div class="brow-val">100</div><div class="brow-val-label">Members max — UAE only</div></div>
+    </div>
+    <div class="brow">
+      <div class="brow-num">06</div>
+      <div class="brow-body">
+        <div class="brow-title">Fully Compliant Programme</div>
+        <div class="brow-desc">Every member holds a UAE Advertiser Permit. DBPHUB operates under RAKEZ Media Licences 17008831 & 17008832 — Advertising & Communication Agency.</div>
+      </div>
+      <div class="brow-right"><div class="brow-val">RAKEZ</div><div class="brow-val-label">Licensed & regulated</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="sec-dark" id="how">
+  <div class="sec-tag g rv">Process</div>
+  <h2 class="sec-h g rv d1">Simple to join.<br><em>Simpler</em> to earn.</h2>
+  <div class="how-steps rv d2">
+    <div class="how-step">
+      <div class="how-num">01</div>
+      <div>
+        <div class="how-title">Register & Pay</div>
+        <div class="how-desc">Complete the registration form with your creator details and UAE Advertiser Permit number. Pay the AED 399 annual membership fee securely via Stripe.</div>
+      </div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">02</div>
+      <div>
+        <div class="how-title">Get Verified in 48–72 Hours</div>
+        <div class="how-desc">Our team manually reviews every permit and creator profile. Approval confirmation arrives from team@dbphub.com with your full onboarding pack.</div>
+      </div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">03</div>
+      <div>
+        <div class="how-title">Receive Campaign Briefs</div>
+        <div class="how-desc">We send barter campaign opportunities matched to your niche and active platforms. Accept what suits you, decline what doesn't — no obligation.</div>
+      </div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">04</div>
+      <div>
+        <div class="how-title">Post, Tag & Earn</div>
+        <div class="how-desc">Create your content, tag @DBPHUB, share the post link — receive your AED payment. Simple, transparent, and consistent every single campaign.</div>
+      </div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">05</div>
+      <div>
+        <div class="how-title">Route Brand Deals for Payouts</div>
+        <div class="how-desc">Have an existing brand relationship? Bring it into the DBPHUB network. We collaborate on strategy and execution — payouts agreed per project scope.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRICING ═══ -->
+<section class="sec" id="pricing">
+  <div class="sec-tag rv">Membership</div>
+  <h2 class="sec-h rv d1">One plan.<br><em>One price.</em></h2>
+  <p class="sec-body rv d2">The Creator Circle has a single annual membership fee. No tiers, no upsells — just access to the full network and every campaign we run.</p>
+  <div class="pricing-grid rv d3">
+    <div class="price-card">
+      <div class="pc-plan">Creator Circle</div>
+      <div class="pc-price">399 <span>AED/yr</span></div>
+      <div class="pc-desc">Annual membership for licensed UAE creators. Everything included, no hidden fees.</div>
+      <div class="pc-div"></div>
+      <div class="pc-feats">
+        <div class="pc-feat"><span class="pc-dot"></span>AED 150–300 per approved post</div>
+        <div class="pc-feat"><span class="pc-dot"></span>Access to barter campaigns</div>
+        <div class="pc-feat"><span class="pc-dot"></span>Brand deal routing</div>
+        <div class="pc-feat"><span class="pc-dot"></span>AI creative tools & briefs</div>
+        <div class="pc-feat"><span class="pc-dot"></span>Private member network</div>
+        <div class="pc-feat"><span class="pc-dot"></span>UAE Advertiser Permit required</div>
+      </div>
+      <a href="#register" class="pc-btn">Apply Now</a>
+    </div>
+    <div class="price-card feat">
+      <div class="pc-plan">Most Exclusive</div>
+      <div class="pc-price">100 <span>spots only</span></div>
+      <div class="pc-desc">The network is permanently capped at 100 UAE creators. Once full, registrations close.</div>
+      <div class="pc-div"></div>
+      <div class="pc-feats">
+        <div class="pc-feat"><span class="pc-dot"></span>Founding cohort access</div>
+        <div class="pc-feat"><span class="pc-dot"></span>First access to every campaign</div>
+        <div class="pc-feat"><span class="pc-dot"></span>Permanent spot in the network</div>
+        <div class="pc-feat"><span class="pc-dot"></span>No minimum followers required</div>
+        <div class="pc-feat"><span class="pc-dot"></span>All niches welcome</div>
+        <div class="pc-feat"><span class="pc-dot"></span>UAE-based creators only</div>
+      </div>
+      <a href="#register" class="pc-btn">Secure Your Spot</a>
+    </div>
+    <div class="price-card">
+      <div class="pc-plan">Compliance</div>
+      <div class="pc-price">Feb <span>2026</span></div>
+      <div class="pc-desc">UAE Advertiser Permit mandatory. DBPHUB verifies every member before activation.</div>
+      <div class="pc-div"></div>
+      <div class="pc-feats">
+        <div class="pc-feat"><span class="pc-dot"></span>UAE Media Council permit</div>
+        <div class="pc-feat"><span class="pc-dot"></span>Applies to barter & paid posts</div>
+        <div class="pc-feat"><span class="pc-dot"></span>RAKEZ licensed programme</div>
+        <div class="pc-feat"><span class="pc-dot"></span>Licences 17008831 & 17008832</div>
+        <div class="pc-feat"><span class="pc-dot"></span>Fully regulated & compliant</div>
+        <div class="pc-feat"><span class="pc-dot"></span>48–72hr manual review</div>
+      </div>
+      <a href="https://wa.me/971562860081" class="pc-btn">Ask a Question</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY DBPHUB ═══ -->
+<section class="why-sec">
+  <div class="why-grid-bg"></div>
+  <div class="why-inner">
+    <div>
+      <div class="sec-tag rv">Why DBPHUB</div>
+      <h2 class="sec-h rv d1">An AI agency<br>behind every <em>creator.</em></h2>
+      <p class="sec-body rv d2">DBPHUB is a RAKEZ-licensed AI marketing and digital growth company. We manage the network, handle campaign operations, and bring brands to you — so you can focus on creating.</p>
+      <div style="margin-top:40px" class="rv d3">
+        <a href="#register" class="btn-primary">Apply Now</a>
+      </div>
+    </div>
+    <div class="why-cards rv d2">
+      <div class="why-card">
+        <div class="why-ico">🏛️</div>
+        <div class="why-title">RAKEZ Licensed</div>
+        <div class="why-body">Media Licences 17008831 & 17008832 — Social Media & Advertising Agency activities</div>
+      </div>
+      <div class="why-card">
+        <div class="why-ico">📜</div>
+        <div class="why-title">Permit Required</div>
+        <div class="why-body">All members must hold a UAE Advertiser Permit from the Media Council — mandatory from Feb 2026</div>
+      </div>
+      <div class="why-card">
+        <div class="why-ico">🤖</div>
+        <div class="why-title">AI-Powered</div>
+        <div class="why-body">Creative briefs, automation workflows, and campaign tools built on DBPHUB's AI marketing stack</div>
+      </div>
+      <div class="why-card">
+        <div class="why-ico">🇦🇪</div>
+        <div class="why-title">UAE-First</div>
+        <div class="why-body">Built exclusively for UAE-based creators. All payouts in AED. All campaigns UAE-market focused</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ REGISTER ═══ -->
+<section class="reg-sec" id="register">
+  <div class="sec-tag rv">Register</div>
+  <h2 class="sec-h rv d1">Join the <em>Creator Circle.</em></h2>
+  <div class="reg-grid">
+    <div class="rv">
+      <p class="sec-body">Fill in your creator profile. Our team reviews your UAE Advertiser Permit within 48–72 hours and responds from team@dbphub.com.</p>
+      <div class="reg-bullets">
+        <div class="reg-b">
+          <div class="reg-ico">📋</div>
+          <div><div class="reg-t">Permit Required</div><div class="reg-d">All applicants must hold a valid UAE Advertiser Permit — mandatory for all influencer activity in the UAE from February 2026.</div></div>
+        </div>
+        <div class="reg-b">
+          <div class="reg-ico" style="background:rgba(0,255,156,.07);border-color:rgba(0,255,156,.14)">⚡</div>
+          <div><div class="reg-t">48–72 Hour Review</div><div class="reg-d">Manual review of every application. Expect a reply from team@dbphub.com within 2–3 business days.</div></div>
+        </div>
+        <div class="reg-b">
+          <div class="reg-ico" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)">🔒</div>
+          <div><div class="reg-t">Stripe Payment</div><div class="reg-d">The 399 AED fee is collected securely via Stripe — only processed after your application is approved.</div></div>
+        </div>
+        <div class="reg-b">
+          <div class="reg-ico">🏛️</div>
+          <div><div class="reg-t">RAKEZ Licensed Programme</div><div class="reg-d">Operated by Digital Brand and Performance Hub FZ-LLC under RAKEZ Media Licences 17008831 & 17008832.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fcard rv d2" id="fcard">
+      <div class="fi" id="fi">
+        <div class="fc-t">Apply Now</div>
+        <div class="fc-s">All required fields must be completed. You'll hear back within 48–72 hours.</div>
+        <div class="fg">
+          <div class="fgg"><label class="fl" for="fn">First Name</label><input id="fn" type="text" placeholder="Sarah" required></div>
+          <div class="fgg"><label class="fl" for="ln">Last Name</label><input id="ln" type="text" placeholder="Ahmed" required></div>
+          <div class="fgg"><label class="fl" for="em">Email Address</label><input id="em" type="email" placeholder="you@example.com" required></div>
+          <div class="fgg"><label class="fl" for="wa">WhatsApp</label><input id="wa" type="tel" placeholder="+971 50 000 0000" required></div>
+          <div class="fgg full"><label class="fl" for="ig">Instagram Handle</label><input id="ig" type="text" placeholder="@yourhandle" required></div>
+          <div class="fgg"><label class="fl" for="tt">TikTok Handle</label><input id="tt" type="text" placeholder="@handle (if any)"></div>
+          <div class="fgg"><label class="fl" for="yt">YouTube Channel</label><input id="yt" type="text" placeholder="Channel (if any)"></div>
+          <div class="fgg full"><label class="fl" for="ni">Content Niche</label>
+            <select id="ni" required>
+              <option value="" disabled selected>Select your niche</option>
+              <option>Lifestyle</option><option>Food & Beverage</option>
+              <option>Travel & Tourism</option><option>Fashion & Beauty</option>
+              <option>Technology</option><option>Business & Finance</option>
+              <option>Fitness & Wellness</option><option>Real Estate</option>
+              <option>Parenting & Family</option><option>Other</option>
+            </select>
+          </div>
+          <div class="fgg full"><label class="fl" for="pm">UAE Advertiser Permit Number</label><input id="pm" type="text" placeholder="Enter your permit number" required></div>
+          <div class="fgg full"><label class="fl" for="bi">Short Bio / Why You Want to Join</label><textarea id="bi" placeholder="Tell us briefly about your content and why you'd like to join..."></textarea></div>
+          <div class="fgg full">
+            <label class="fl" style="display:block;margin-bottom:10px">I'm Interested In</label>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <label class="ckg"><input type="checkbox" id="cb1" checked><span class="ckg-l"><strong>Barter Campaigns</strong> — Posts tagging @DBPHUB in exchange for products/services (AED 150–300 per post)</span></label>
+              <label class="ckg"><input type="checkbox" id="cb2"><span class="ckg-l"><strong>Brand Deal Routing</strong> — Bring brand partnerships through DBPHUB and earn payouts (per project basis)</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:22px">
+          <label class="fl" style="display:block;margin-bottom:10px">Membership Fee</label>
+          <div class="pay-row">
+            <div><div class="pay-sub">One-time annual fee</div><div class="pay-amt">AED 399</div></div>
+            <div class="pay-badge">Stripe Secured</div>
+          </div>
+          <div class="stripe-ph">
+            <div style="font-size:26px;margin-bottom:8px">💳</div>
+            <strong>Stripe Payment — Coming Soon</strong>
+            <p>Secure card payment will be embedded here. Charged only after application approval.</p>
+          </div>
+        </div>
+
+        <button class="sub-btn" onclick="doSubmit()">
+          Submit Application
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 5l3 3-3 3" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="fnote">By submitting you confirm you hold a valid UAE Advertiser Permit and agree to DBPHUB's creator terms. Operated under RAKEZ Media Licences 17008831 & 17008832.<br>Questions? <a href="mailto:team@dbphub.com">team@dbphub.com</a> · <a href="https://wa.me/971562860081">WhatsApp</a></p>
+      </div>
+
+      <div class="succ-v" id="sv">
+        <div class="succ-ico">✅</div>
+        <div class="succ-t">Application Received!</div>
+        <div class="succ-b">Thank you. We'll review your permit and profile within <strong>48–72 hours</strong> and respond at your registered email.</div>
+        <div class="succ-card">
+          <div class="sc-l">What happens next</div>
+          <div class="sc-t">Check your inbox</div>
+          <div class="sc-s">A confirmation is on its way from team@dbphub.com — check your spam folder if you don't see it shortly.</div>
+        </div>
+        <a href="https://wa.me/971562860081" class="wa-btn">
+          WhatsApp Us
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="sec-dark" id="faq">
+  <div class="sec-tag rv">FAQ</div>
+  <h2 class="sec-h rv d1">Common <em>questions.</em></h2>
+  <div class="faq-list rv d2">
+    <div class="faq-item">
+      <div class="faq-q-row" onclick="toggleFaq(this)"><span class="faq-q-text">Do I need a minimum number of followers?</span><span class="faq-icon">+</span></div>
+      <div class="faq-a-body"><div class="faq-a-inner">No. The Creator Circle has zero minimum follower requirement. What matters is that you hold a valid UAE Advertiser Permit and consistently produce quality content.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q-row" onclick="toggleFaq(this)"><span class="faq-q-text">What is a UAE Advertiser Permit?</span><span class="faq-icon">+</span></div>
+      <div class="faq-a-body"><div class="faq-a-inner">From February 2026, the UAE Media Council requires all individuals publishing promotional content online — including paid posts, barter, and gifted campaigns — to hold an Advertiser Permit. Apply via the UAE Media Council website.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q-row" onclick="toggleFaq(this)"><span class="faq-q-text">How much will I earn per post?</span><span class="faq-icon">+</span></div>
+      <div class="faq-a-body"><div class="faq-a-inner">DBPHUB pays a fixed rate of AED 150–300 per approved post tagging @DBPHUB. The exact rate depends on content type, platform, and the campaign brief — all communicated clearly in advance.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q-row" onclick="toggleFaq(this)"><span class="faq-q-text">What does the 399 AED membership fee cover?</span><span class="faq-icon">+</span></div>
+      <div class="faq-a-body"><div class="faq-a-inner">Annual access to the Creator Circle — including campaign briefs, barter opportunities, brand deal routing, AI creative tools, and DBPHUB's support team. One-time annual fee. No hidden charges.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q-row" onclick="toggleFaq(this)"><span class="faq-q-text">How do brand deal payouts work?</span><span class="faq-icon">+</span></div>
+      <div class="faq-a-body"><div class="faq-a-inner">If you bring an external brand deal into the DBPHUB network, payout structure is determined per project based on DBPHUB's level of involvement. All terms are agreed and confirmed before any campaign goes live.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q-row" onclick="toggleFaq(this)"><span class="faq-q-text">What happens when 100 spots are taken?</span><span class="faq-icon">+</span></div>
+      <div class="faq-a-body"><div class="faq-a-inner">Registrations close permanently. The network will not expand beyond 100 in this cohort. We strongly recommend applying early to join the founding circle.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q-row" onclick="toggleFaq(this)"><span class="faq-q-text">How long does approval take?</span><span class="faq-icon">+</span></div>
+      <div class="faq-a-body"><div class="faq-a-inner">Our team manually reviews every application within 48–72 business hours. You'll receive a response from team@dbphub.com once your permit and creator profile have been reviewed and cleared.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q-row" onclick="toggleFaq(this)"><span class="faq-q-text">Which platforms are supported?</span><span class="faq-icon">+</span></div>
+      <div class="faq-a-body"><div class="faq-a-inner">Campaigns primarily run on Instagram, TikTok, and YouTube. Your active platform handles are collected at registration and campaigns are matched accordingly. Platform scope may expand over time.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="ftcta">
+  <div class="sec-tag rv" style="justify-content:center">Limited Availability</div>
+  <h2 class="sec-h rv d1" style="max-width:600px;margin:16px auto 0;text-align:center">Only 100 creators.<br><em>Will you be one?</em></h2>
+  <p class="sec-body rv d2" style="text-align:center;margin:18px auto 0">The Creator Circle is intentionally small. There are no plans to expand beyond 100 members in this founding cohort.</p>
+  <div class="ftcta-actions rv d3">
+    <a href="#register" class="btn-primary">
+      Apply Now — 399 AED
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="mailto:team@dbphub.com" class="btn-ghost">Have a question?</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-brand">DBPHUB <span>Creator Circle</span></div>
+  <div class="ft-mid">Digital Brand and Performance Hub FZ-LLC · RAKEZ, Ras Al Khaimah, UAE</div>
+  <div class="ft-links">
+    <a href="mailto:team@dbphub.com">team@dbphub.com</a>
+    <a href="https://wa.me/971562860081">+971 56 286 0081</a>
+  </div>
+</footer>
+
+<script>
+/* ── CURSOR GLOW ── */
+const cg=document.getElementById('cg');
+window.addEventListener('pointermove',e=>{cg.style.left=e.clientX+'px';cg.style.top=e.clientY+'px'});
+
+/* ── NAV ── */
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>60));
+
+/* ── HERO CANVAS PARTICLE SYSTEM ── */
+(function(){
+  const cv=document.getElementById('hero-canvas');
+  const ctx=cv.getContext('2d');
+  let W,H,mouse={x:-999,y:-999};
+  const particles=[];
+
+  function resize(){
+    W=cv.width=cv.offsetWidth;
+    H=cv.height=cv.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize',resize);
+
+  class P{
+    constructor(){this.init()}
+    init(){
+      this.x=Math.random()*W;
+      this.y=Math.random()*H;
+      this.r=Math.random()*1.4+.3;
+      this.vx=(Math.random()-.5)*.28;
+      this.vy=(Math.random()-.5)*.28;
+      this.life=Math.random()*400;
+      this.max=Math.random()*300+180;
+      this.col=Math.random()>.5?'255,45,85':'0,255,156';
+    }
+    tick(){
+      this.x+=this.vx; this.y+=this.vy; this.life++;
+      const dx=mouse.x-this.x,dy=mouse.y-this.y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<130){this.x-=dx*.018;this.y-=dy*.018}
+      if(this.life>this.max||this.x<0||this.x>W||this.y<0||this.y>H)this.init();
+    }
+    draw(){
+      const a=Math.sin((this.life/this.max)*Math.PI)*.55;
+      ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${this.col},${a})`;ctx.fill();
+    }
+  }
+
+  for(let i=0;i<130;i++)particles.push(new P());
+
+  function connections(){
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<75){
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x,particles[i].y);
+          ctx.lineTo(particles[j].x,particles[j].y);
+          ctx.strokeStyle=`rgba(255,45,85,${(1-d/75)*.11})`;
+          ctx.lineWidth=.5;ctx.stroke();
+        }
+      }
+    }
+  }
+
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    particles.forEach(p=>{p.tick();p.draw()});
+    connections();
+    requestAnimationFrame(frame);
+  }
+  frame();
+
+  cv.addEventListener('pointermove',e=>{
+    const r=cv.getBoundingClientRect();
+    mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;
+  });
+})();
+
+/* ── REVEAL ON SCROLL ── */
+const rvEls=document.querySelectorAll('.rv');
+const rvObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')})},{threshold:.08});
+rvEls.forEach(el=>rvObs.observe(el));
+
+/* ── FAQ ── */
+function toggleFaq(row){
+  const item=row.parentElement;
+  const open=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!open)item.classList.add('open');
+}
+
+/* ── FORM ── */
+function doSubmit(){
+  const req=['fn','ln','em','wa','ig','pm','ni'];let ok=true;
+  req.forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el.value.trim()){
+      el.style.borderColor='rgba(255,45,85,.55)';
+      el.style.boxShadow='0 0 0 3px rgba(255,45,85,.1)';
+      ok=false;
+    }else{el.style.borderColor='';el.style.boxShadow=''}
+  });
+  if(!ok){alert('Please fill in all required fields.');return}
+  if(!document.getElementById('cb1').checked&&!document.getElementById('cb2').checked){alert('Please select at least one interest.');return}
+  document.getElementById('fi').classList.add('gone');
+  document.getElementById('sv').classList.add('show');
+  document.getElementById('fcard').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* ── SMOOTH SCROLL ── */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+
+/* ── MAGNETIC BUTTONS ── */
+document.querySelectorAll('.btn-primary,.btn-ghost,.nav-cta,.pc-btn,.sub-btn,.wa-btn').forEach(el=>{
+  el.addEventListener('pointermove',e=>{
+    const r=el.getBoundingClientRect();
+    const x=(e.clientX-r.left-r.width/2)/r.width;
+    const y=(e.clientY-r.top-r.height/2)/r.height;
+    el.style.transform=`translate(${x*9}px,${y*7}px)`;
+  });
+  el.addEventListener('pointerleave',()=>{el.style.transform=''});
+});
+
+/* ── 3D TILT ── */
+document.querySelectorAll('.holo-card,.price-card,.why-card,.brow,.fcard').forEach(card=>{
+  card.addEventListener('pointermove',e=>{
+    if(innerWidth<900)return;
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5;
+    const y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`perspective(1100px) rotateX(${-y*9}deg) rotateY(${x*9}deg) translateY(-7px)`;
+  });
+  card.addEventListener('pointerleave',()=>{card.style.transform=''});
+});
+
+/* ── PARALLAX HERO GRID ── */
+window.addEventListener('scroll',()=>{
+  const g=document.querySelector('.hero-grid');
+  if(g)g.style.transform=`translateY(${scrollY*.18}px)`;
+});
+
+/* ── NUMBER COUNTER ANIMATION ── */
+function animCount(el,target){
+  const dur=1600,start=performance.now();
+  const go=now=>{
+    const p=Math.min((now-start)/dur,1);
+    const e=1-Math.pow(1-p,4);
+    el.textContent=Math.round(e*target);
+    if(p<1)requestAnimationFrame(go);
+  };
+  requestAnimationFrame(go);
+}
+const statsObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.hstat-val').forEach(v=>{
+        const t=v.textContent.trim();
+        if(!t.includes('–')&&!t.includes('–')){
+          const n=parseInt(t.replace(/\D/g,''));
+          if(!isNaN(n)&&n>0)animCount(v,n);
+        }
+      });
+      statsObs.unobserve(e.target);
+    }
+  });
+},{threshold:.5});
+const hs=document.querySelector('.hero-stats');
+if(hs)statsObs.observe(hs);
+
+/* ── NEON BORDER PULSE on featured card ── */
+(function(){
+  const feat=document.querySelector('.price-card.feat');
+  if(!feat)return;
+  let hue=0;
+  setInterval(()=>{
+    hue=(hue+1)%360;
+    feat.style.boxShadow=`0 0 ${20+Math.sin(hue*.08)*10}px rgba(255,45,85,${.15+Math.sin(hue*.05)*.08})`;
+  },50);
+})();
+</script>
+</body>
+</html>

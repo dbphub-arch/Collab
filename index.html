@@ -1225,7 +1225,7 @@ input[type="checkbox"]{
             <div><div class="pay-sub">One-time annual fee</div><div class="pay-amt">AED 699</div></div>
             <div class="pay-badge">Stripe Secured</div>
           </div>
-          <div style="background:#fff;border:1px solid #E5E1D8;padding:30px;border-radius:20px;text-align:center;margin-top:14px">
+          <div class="stripe-ph" style="background:#fff;border:1px solid #E5E1D8;padding:30px;border-radius:20px;text-align:center;margin-top:14px">
             <div style="font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8B1A1A;margin-bottom:10px;">Secure Payment</div>
             <h3 style="font-size:24px;font-weight:700;color:#1A1A1A;margin-bottom:8px;">Creator Circle Membership</h3>
             <p style="font-size:14px;color:#666;margin-bottom:24px;">One-time membership fee: <strong>AED 699</strong></p>
@@ -1238,7 +1238,7 @@ input[type="checkbox"]{
           </div>
         </div>
 
-        <p style="font-size:13px;color:var(--bo);margin-top:18px;">After completing payment, click the button below to send your details to our team on WhatsApp.</p>
+        <p style="font-size:13px;color:var(--mu);margin-top:18px;">After completing payment, click below to send your details to our team on WhatsApp.</p>
         <button class="sub-btn" onclick="sendToWhatsApp()" style="margin-top:10px">
           Send Details via WhatsApp
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 5l3 3-3 3" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1364,7 +1364,7 @@ function toggleFaq(row){
   if(!isOpen) item.classList.add('open');
 }
 
-// WhatsApp send after payment
+// Form submit
 function sendToWhatsApp(){
   const name=(document.getElementById('fn')||{}).value||'';
   const phone=(document.getElementById('ph')||{}).value||'';

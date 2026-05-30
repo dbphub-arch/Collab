@@ -1119,35 +1119,12 @@ footer{
 
     <div class="fcard rv d2" id="fcard">
       <div class="fi" id="fi">
-        <div class="fc-t">Apply Now</div>
-        <div class="fc-s">All required fields must be completed. You'll hear back within 48–72 hours.</div>
+        <div class="fc-t">Join Now</div>
+        <div class="fc-s">Enter your details, then complete the secure payment. We'll be in touch via WhatsApp.</div>
         <div class="fg">
-          <div class="fgg"><label class="fl" for="fn">First Name</label><input id="fn" type="text" placeholder="Sarah" required></div>
-          <div class="fgg"><label class="fl" for="ln">Last Name</label><input id="ln" type="text" placeholder="Ahmed" required></div>
-          <div class="fgg"><label class="fl" for="em">Email Address</label><input id="em" type="email" placeholder="you@example.com" required></div>
-          <div class="fgg"><label class="fl" for="wa">WhatsApp</label><input id="wa" type="tel" placeholder="+971 50 000 0000" required></div>
-          <div class="fgg full"><label class="fl" for="ig">Instagram Handle</label><input id="ig" type="text" placeholder="@yourhandle" required></div>
-          <div class="fgg"><label class="fl" for="tt">TikTok Handle</label><input id="tt" type="text" placeholder="@handle (if any)"></div>
-          <div class="fgg"><label class="fl" for="yt">YouTube Channel</label><input id="yt" type="text" placeholder="Channel (if any)"></div>
-          <div class="fgg full"><label class="fl" for="ni">Content Niche</label>
-            <select id="ni" required>
-              <option value="" disabled selected>Select your niche</option>
-              <option>Lifestyle</option><option>Food & Beverage</option>
-              <option>Travel & Tourism</option><option>Fashion & Beauty</option>
-              <option>Technology</option><option>Business & Finance</option>
-              <option>Fitness & Wellness</option><option>Real Estate</option>
-              <option>Parenting & Family</option><option>Other</option>
-            </select>
-          </div>
-          <div class="fgg full"><label class="fl" for="pm">UAE Advertiser Permit Number</label><input id="pm" type="text" placeholder="Enter your permit number" required></div>
-          <div class="fgg full"><label class="fl" for="bi">Short Bio / Why You Want to Join</label><textarea id="bi" placeholder="Tell us briefly about your content and why you'd like to join..."></textarea></div>
-          <div class="fgg full">
-            <label class="fl" style="display:block;margin-bottom:10px">I'm Interested In</label>
-            <div style="display:flex;flex-direction:column;gap:10px">
-              <label class="ckg"><input type="checkbox" id="cb1" checked><span class="ckg-l"><strong>Barter Campaigns</strong> — Posts tagging @DBPHUB in exchange for products/services (AED 150–300 per post)</span></label>
-              <label class="ckg"><input type="checkbox" id="cb2"><span class="ckg-l"><strong>Brand Deal Routing</strong> — Bring brand partnerships through DBPHUB and earn payouts (per project basis)</span></label>
-            </div>
-          </div>
+          <div class="fgg full"><label class="fl" for="fn">Full Name</label><input id="fn" type="text" placeholder="Sarah Ahmed" required></div>
+          <div class="fgg full"><label class="fl" for="ph">Phone Number</label><input id="ph" type="tel" placeholder="+971 50 000 0000" required></div>
+          <div class="fgg full"><label class="fl" for="em">Email Address</label><input id="em" type="email" placeholder="you@example.com" required></div>
         </div>
 
         <div style="margin-top:22px">
@@ -1156,33 +1133,21 @@ footer{
             <div><div class="pay-sub">One-time annual fee</div><div class="pay-amt">AED 399</div></div>
             <div class="pay-badge">Stripe Secured</div>
           </div>
-          <div class="stripe-ph">
-            <div style="font-size:26px;margin-bottom:8px">💳</div>
-            <strong>Stripe Payment — Coming Soon</strong>
-            <p>Secure card payment will be embedded here. Charged only after application approval.</p>
+          <script async src="https://js.stripe.com/v3/buy-button.js"></script>
+          <div id="stripe-wrap" style="margin-top:16px">
+            <stripe-buy-button
+              buy-button-id="buy_btn_1TcRGwJyCEfsM39oudGYCKVi"
+              publishable-key="pk_live_51TXgMbJyCEfsM39og95oGaAIARA5JbvmAkAvPN7SP4A8Up0grm4282NlREMXYdyrrOQkqIAsLiWkAVP0OFTQs15e007Fo0REym">
+            </stripe-buy-button>
           </div>
         </div>
 
-        <button class="sub-btn" onclick="doSubmit()">
-          Submit Application
+        <p class="fnote" style="margin-top:18px">After completing payment, click the button below to send your details to our team on WhatsApp.</p>
+        <button class="sub-btn" onclick="sendToWhatsApp()" style="margin-top:10px">
+          Send Details via WhatsApp
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 5l3 3-3 3" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <p class="fnote">By submitting you confirm you hold a valid UAE Advertiser Permit and agree to DBPHUB's creator terms. Operated under RAKEZ Media Licences 17008831 & 17008832.<br>Questions? <a href="mailto:team@dbphub.com">team@dbphub.com</a> · <a href="https://wa.me/971562860081">WhatsApp</a></p>
-      </div>
-
-      <div class="succ-v" id="sv">
-        <div class="succ-ico">✅</div>
-        <div class="succ-t">Application Received!</div>
-        <div class="succ-b">Thank you. We'll review your permit and profile within <strong>48–72 hours</strong> and respond at your registered email.</div>
-        <div class="succ-card">
-          <div class="sc-l">What happens next</div>
-          <div class="sc-t">Check your inbox</div>
-          <div class="sc-s">A confirmation is on its way from team@dbphub.com — check your spam folder if you don't see it shortly.</div>
-        </div>
-        <a href="https://wa.me/971562860081" class="wa-btn">
-          WhatsApp Us
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
+        <p class="fnote">By proceeding you agree to DBPHUB's creator terms. Operated under RAKEZ Media Licences 17008831 & 17008832.<br>Questions? <a href="mailto:team@dbphub.com">team@dbphub.com</a> · <a href="https://wa.me/971562860081">WhatsApp</a></p>
       </div>
     </div>
   </div>
@@ -1346,21 +1311,21 @@ function toggleFaq(row){
 }
 
 /* ── FORM ── */
-function doSubmit(){
-  const req=['fn','ln','em','wa','ig','pm','ni'];let ok=true;
-  req.forEach(id=>{
-    const el=document.getElementById(id);
-    if(!el.value.trim()){
-      el.style.borderColor='rgba(255,45,85,.55)';
-      el.style.boxShadow='0 0 0 3px rgba(255,45,85,.1)';
-      ok=false;
-    }else{el.style.borderColor='';el.style.boxShadow=''}
-  });
-  if(!ok){alert('Please fill in all required fields.');return}
-  if(!document.getElementById('cb1').checked&&!document.getElementById('cb2').checked){alert('Please select at least one interest.');return}
-  document.getElementById('fi').classList.add('gone');
-  document.getElementById('sv').classList.add('show');
-  document.getElementById('fcard').scrollIntoView({behavior:'smooth',block:'center'});
+function sendToWhatsApp(){
+  const name=(document.getElementById('fn')||{}).value||'';
+  const phone=(document.getElementById('ph')||{}).value||'';
+  const email=(document.getElementById('em')||{}).value||'';
+  if(!name.trim()||!phone.trim()||!email.trim()){
+    alert('Please fill in your Name, Phone, and Email before sending.');
+    ['fn','ph','em'].forEach(id=>{
+      const el=document.getElementById(id);
+      if(el&&!el.value.trim()){el.style.borderColor='rgba(255,45,85,.55)';el.style.boxShadow='0 0 0 3px rgba(255,45,85,.1)'}
+      else if(el){el.style.borderColor='';el.style.boxShadow=''}
+    });
+    return;
+  }
+  const msg=encodeURIComponent('New Creator Circle Member\nName: '+name+'\nPhone: '+phone+'\nEmail: '+email);
+  window.open('https://wa.me/971562860081?text='+msg,'_blank');
 }
 
 /* ── SMOOTH SCROLL ── */

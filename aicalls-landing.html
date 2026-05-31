@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DBPHUB — AI Voice Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #04050F;
+  --bg2:       #07091A;
+  --red:       #FF2D55;
+  --red-glow:  rgba(255,45,85,.4);
+  --red-dim:   rgba(255,45,85,.12);
+  --green:     #00FF9C;
+  --green-glow:rgba(0,255,156,.35);
+  --text:      #DCE8FF;
+  --muted:     rgba(180,200,255,.55);
+  --border:    rgba(255,255,255,.07);
+  --font:      'Space Grotesk',system-ui,sans-serif;
+  --mono:      'Space Mono',monospace;
+}
+
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { height: 100%; }
+
+body {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── grid bg ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,45,85,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,45,85,.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* ── radial glow ── */
+body::after {
+  content: '';
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px; height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,45,85,.07) 0%, transparent 65%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ── wrapper ── */
+.page {
+  position: relative; z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 48px 24px;
+  gap: 40px;
+  width: 100%;
+}
+
+/* ── logo ── */
+.logo {
+  font-family: var(--mono);
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  color: var(--text);
+}
+.logo span { color: var(--red); }
+
+/* ── eyebrow pill ── */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(0,255,156,.22);
+  background: rgba(0,255,156,.05);
+  font-family: var(--mono);
+  font-size: .65rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green-glow);
+  animation: blink 1.8s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50%      { opacity: .2; }
+}
+
+/* ── headline ── */
+.headline {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.headline h1 {
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1.05;
+}
+
+.headline h1 em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--red) 0%, #FF7090 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 28px rgba(255,45,85,.3));
+}
+
+.headline p {
+  font-size: 1rem;
+  color: var(--muted);
+  max-width: 400px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* ── widget card ── */
+.widget-card {
+  position: relative;
+  padding: 2px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--red) 0%, rgba(255,45,85,.1) 50%, rgba(0,255,156,.15) 100%);
+  box-shadow: 0 0 60px rgba(255,45,85,.12), 0 0 120px rgba(255,45,85,.05);
+  animation: cardFloat 5s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+.widget-inner {
+  background: var(--bg2);
+  border-radius: 18px;
+  padding: 40px 32px;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ── mic ring decoration ── */
+.mic-ring {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid;
+  animation: ringOut 2.4s ease-out infinite;
+}
+.ring:nth-child(1) { width: 64px;  height: 64px;  border-color: rgba(255,45,85,.5);  animation-delay: 0s; }
+.ring:nth-child(2) { width: 88px;  height: 88px;  border-color: rgba(255,45,85,.3);  animation-delay: .6s; }
+.ring:nth-child(3) { width: 112px; height: 112px; border-color: rgba(255,45,85,.15); animation-delay: 1.2s; }
+
+@keyframes ringOut {
+  0%   { transform: scale(.9); opacity: .8; }
+  100% { transform: scale(1.2); opacity: 0; }
+}
+
+.mic-icon {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--red), #C22240);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  box-shadow: 0 0 24px var(--red-glow);
+  z-index: 1;
+}
+
+.widget-label {
+  font-family: var(--mono);
+  font-size: .65rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── footer note ── */
+.footer-note {
+  font-family: var(--mono);
+  font-size: .65rem;
+  letter-spacing: .1em;
+  color: rgba(140,165,255,.3);
+  text-align: center;
+}
+
+/* ── scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: rgba(255,45,85,.35); border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="logo">DBP<span>HUB</span></div>
+
+  <div class="pill">
+    <span class="dot"></span>
+    AI Voice Agent · Online Now
+  </div>
+
+  <div class="headline">
+    <h1>Talk to <em>DBPHUB</em><br>Instantly</h1>
+    <p>Ask anything — our AI voice agent is available 24/7. No forms, no waiting. Just speak.</p>
+  </div>
+
+  <div class="widget-card">
+    <div class="widget-inner">
+      <div class="mic-ring">
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="mic-icon">🎙️</div>
+      </div>
+      <div class="widget-label">Click the mic &amp; start speaking</div>
+      <!-- AutoCalls AI Widget -->
+      <script src="https://app.autocalls.ai/embed.js" data-assistant-id="8927976c-3040-48ed-8c26-87225d19cc45"></script>
+    </div>
+  </div>
+
+  <div class="footer-note">DBPHUB · RAKEZ Licensed · UAE &nbsp;·&nbsp; Powered by AutoCalls AI</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>DBPHUB Instagram Management Offer</title>
+  <script async src="https://js.stripe.com/v3/buy-button.js"></script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: #fff;
+      color: #080808;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    /* Badge */
+    .badge {
+      display: inline-block;
+      border: 1.5px solid #e00012;
+      color: #e00012;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      font-size: 11px;
+      margin-bottom: 16px;
+    }
+
+    /* Headline */
+    h1 {
+      font-size: clamp(40px, 12vw, 64px);
+      line-height: .95;
+      margin: 0 0 14px;
+      font-weight: 900;
+      letter-spacing: -.05em;
+    }
+
+    .red { color: #e00012; }
+
+    /* Sub-headline */
+    .sub {
+      font-size: 16px;
+      line-height: 1.5;
+      color: #444;
+      margin: 0 0 22px;
+    }
+
+    /* Price card */
+    .price {
+      padding: 20px;
+      background: #050505;
+      color: #fff;
+      border-radius: 20px;
+      border: 2px solid #e00012;
+      box-shadow: 0 16px 48px rgba(224,0,18,.20);
+      margin-bottom: 22px;
+    }
+
+    .price small {
+      color: #e00012;
+      font-weight: 900;
+      letter-spacing: .12em;
+      font-size: 11px;
+    }
+
+    .price b {
+      display: block;
+      font-size: 52px;
+      line-height: 1.05;
+      margin: 6px 0 8px;
+      letter-spacing: -.03em;
+    }
+
+    .price p {
+      margin: 0;
+      color: #aaa;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    /* Feature cards */
+    .grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      border: 1px solid #eee;
+      border-radius: 16px;
+      padding: 16px 18px;
+      background: #fafafa;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #e00012;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .card-text h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .card-text p {
+      margin: 0;
+      color: #555;
+      line-height: 1.45;
+      font-size: 13px;
+    }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .step {
+      padding: 14px 16px;
+      border-left: 4px solid #e00012;
+      background: #fafafa;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .step span {
+      display: block;
+      color: #e00012;
+      font-size: 11px;
+      letter-spacing: .06em;
+      margin-bottom: 2px;
+    }
+
+    /* CTA box */
+    .cta {
+      padding: 20px;
+      background: #f7f7f7;
+      border-radius: 20px;
+      border: 1px solid #eee;
+      margin-bottom: 24px;
+    }
+
+    .cta h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -.03em;
+    }
+
+    .cta p {
+      margin: 0 0 18px;
+      color: #555;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    stripe-buy-button {
+      display: block;
+      width: 100%;
+    }
+
+    /* Sticky bottom CTA bar */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      background: #fff;
+      border-top: 1px solid #eee;
+      box-shadow: 0 -8px 32px rgba(0,0,0,.08);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sticky-bar .sticky-price {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -.03em;
+      line-height: 1;
+    }
+
+    .sticky-bar .sticky-label {
+      font-size: 11px;
+      color: #888;
+      font-weight: 600;
+      letter-spacing: .06em;
+    }
+
+    .sticky-btn {
+      flex-shrink: 0;
+      background: #e00012;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 22px;
+      cursor: pointer;
+      letter-spacing: -.01em;
+      -webkit-appearance: none;
+    }
+
+    /* Trust bar */
+    .trust {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 100px;
+    }
+
+    .trust-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      flex-shrink: 0;
+    }
+
+    .foot {
+      text-align: center;
+      padding: 16px;
+      color: #999;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="wrap">
+
+    <span class="badge">FOUNDING MEMBER OFFER</span>
+
+    <h1>Your Instagram.<br><span class="red">Fully Managed.</span></h1>
+
+    <p class="sub">DBPHUB creates, schedules and publishes your monthly Instagram content so your business stays visible while you focus on growth.</p>
+
+    <div class="price">
+      <small>3 MONTHS FLAT</small>
+      <b>AED 1,200</b>
+      <p>Invitation-only offer for selected UAE businesses. Limited to 20 slots.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">🖼️</div>
+        <div class="card-text">
+          <h3>12 Instagram Posts</h3>
+          <p>Branded graphics, captions and hashtags, professionally scheduled.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎬</div>
+        <div class="card-text">
+          <h3>1 Presenter Video</h3>
+          <p>30-second video shot by DBPHUB, edited and optimized.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">✨</div>
+        <div class="card-text">
+          <h3>1 AI Reel Video</h3>
+          <p>15-second AI-generated Instagram reel in a high-engagement format.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step"><span>STEP 1</span>Connect</div>
+      <div class="step"><span>STEP 2</span>Approve</div>
+      <div class="step"><span>STEP 3</span>We Publish</div>
+      <div class="step"><span>STEP 4</span>You Grow</div>
+    </div>
+
+    <div class="cta" id="cta-section">
+      <h2>Claim your slot</h2>
+      <p>Once payment is completed, DBPHUB will contact you for Instagram access, approval workflow and content calendar setup.</p>
+      <stripe-buy-button
+        buy-button-id="buy_btn_1TbfQoJyCEfsM39o3mt5qitE"
+        publishable-key="pk_live_51TXgMbJyCEfsM39og95oGaAIARA5JbvmAkAvPN7SP4A8Up0grm4282NlREMXYdyrrOQkqIAsLiWkAVP0OFTQs15e007Fo0REym">
+      </stripe-buy-button>
+    </div>
+
+    <div class="trust">
+      <div class="trust-dot"></div>
+      Limited to 20 founding member slots · Dubai, UAE
+    </div>
+
+  </main>
+
+  <div class="sticky-bar">
+    <div>
+      <div class="sticky-label">3 MONTHS FLAT</div>
+      <div class="sticky-price">AED 1,200</div>
+    </div>
+    <button class="sticky-btn" onclick="document.getElementById('cta-section').scrollIntoView({behavior:'smooth'})">
+      Claim Your Slot →
+    </button>
+  </div>
+
+  <div class="foot">Digital Brand &amp; Performance Hub FZ-LLC · Dubai, UAE</div>
+
+</body>
+</html>

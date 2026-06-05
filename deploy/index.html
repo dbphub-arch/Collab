@@ -67,7 +67,7 @@ nav{position:fixed;top:36px;left:0;right:0;z-index:99;display:flex;align-items:c
 .hero-stat-strip{display:flex;gap:0;margin-top:72px;border:1px solid var(--border);border-radius:16px;overflow:hidden;opacity:0;animation:riseUp .9s .8s forwards;width:100%;max-width:760px}
 .h-stat{flex:1;padding:22px 20px;text-align:center;border-right:1px solid var(--border);background:rgba(255,255,255,0.02)}
 .h-stat:last-child{border-right:none}
-.h-stat-num{font-family:'Bebas Neue',sans-serif;font-size:38px;letter-spacing:0.04em;line-height:1}
+.h-stat-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,5vw,38px);letter-spacing:0.04em;line-height:1}
 .h-stat-label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 
 /* ── SECTION COMMON ── */
@@ -91,7 +91,7 @@ nav{position:fixed;top:36px;left:0;right:0;z-index:99;display:flex;align-items:c
 .up-red{background:var(--red-d);border:1px solid var(--red-b);color:var(--red)}
 .up-gold{background:var(--gold-d);border:1px solid var(--gold-b);color:var(--gold)}
 .up-green{background:var(--green-d);border:1px solid var(--green-b);color:var(--green)}
-.slot-counter{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--red);line-height:1}
+.slot-counter{font-family:'Bebas Neue',sans-serif;font-size:clamp(20px,4vw,28px);color:var(--red);line-height:1}
 
 /* ── WHO THIS IS FOR ── */
 .who-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
@@ -131,7 +131,7 @@ nav{position:fixed;top:36px;left:0;right:0;z-index:99;display:flex;align-items:c
 .pc-tagline{font-size:14px;color:var(--muted);margin-bottom:32px;line-height:1.6}
 .pc-price-wrap{margin-bottom:8px;display:flex;align-items:flex-end;gap:8px}
 .pc-currency{font-size:20px;color:var(--muted);font-family:'Syne',sans-serif;font-weight:600;margin-bottom:8px}
-.pc-amount{font-family:'Bebas Neue',sans-serif;font-size:80px;letter-spacing:-0.02em;line-height:1}
+.pc-amount{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,8vw,80px);letter-spacing:-0.02em;line-height:1}
 .pc-pilot .pc-amount{color:var(--text)}
 .pc-premium .pc-amount{background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 2px 20px rgba(212,175,55,0.3))}
 .pc-period{font-size:13px;color:var(--muted);margin-bottom:32px}
@@ -154,11 +154,11 @@ nav{position:fixed;top:36px;left:0;right:0;z-index:99;display:flex;align-items:c
 .calc-row{display:flex;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap}
 .calc-label{font-size:13px;font-weight:600;color:var(--muted);min-width:200px}
 .calc-slider{flex:1;min-width:180px;accent-color:var(--gold);height:4px;cursor:pointer}
-.calc-val{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold);min-width:120px;text-align:right}
+.calc-val{font-family:'Bebas Neue',sans-serif;font-size:clamp(20px,4vw,28px);color:var(--gold);min-width:80px;text-align:right}
 .calc-result{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px;padding-top:24px;border-top:1px solid var(--border)}
 .cr-item{text-align:center;background:var(--s3);border-radius:12px;padding:20px}
 .cr-label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.cr-val{font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:1}
+.cr-val{font-family:'Bebas Neue',sans-serif;font-size:clamp(22px,5vw,36px);line-height:1}
 .cr-sub{font-size:11px;color:var(--muted);margin-top:4px}
 
 /* ── OFFICIAL PROGRAM ── */
@@ -167,7 +167,7 @@ nav{position:fixed;top:36px;left:0;right:0;z-index:99;display:flex;align-items:c
 .oh-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 .oh-price-display{text-align:center;background:var(--s3);border-radius:20px;padding:40px;border:1px solid var(--border2)}
 .ohp-label{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
-.ohp-amount{font-family:'Bebas Neue',sans-serif;font-size:88px;line-height:0.9;background:linear-gradient(135deg,var(--red),var(--red2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ohp-amount{font-family:'Bebas Neue',sans-serif;font-size:clamp(56px,10vw,88px);line-height:0.9;background:linear-gradient(135deg,var(--red),var(--red2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .ohp-sub{font-size:13px;color:var(--muted);margin-top:12px}
 .ohp-slots{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;font-size:14px;font-weight:600}
 .slot-dot{width:10px;height:10px;border-radius:50%;background:var(--red);animation:slotPulse 2s ease-in-out infinite}
@@ -253,6 +253,44 @@ footer{background:var(--s1);border-top:1px solid var(--border);padding:40px 60px
   .big-cta{padding:48px 28px;margin:0 12px}
   footer{flex-direction:column;padding:32px 24px}
   .comp-table{font-size:12px}
+  .section{padding:72px 20px}
+  .pc-amount{font-size:clamp(48px,12vw,80px)}
+  .ohp-amount{font-size:clamp(56px,14vw,88px)}
+  .h-stat-num{font-size:clamp(26px,7vw,38px)}
+  .cr-val{font-size:clamp(22px,6vw,36px)}
+  .calc-val{font-size:clamp(20px,5vw,28px)}
+  .calc-label{min-width:unset;font-size:12px}
+  .calc-row{gap:10px}
+  .hs-num{width:54px;height:54px;font-size:22px}
+  .hero-stat-strip{flex-wrap:wrap}
+  .h-stat{flex:1 1 45%;border-right:none;border-bottom:1px solid var(--border)}
+  .h-stat:last-child{border-bottom:none}
+  .pc-name{font-size:36px}
+  .reason-num{font-size:48px}
+  .urgency-inner{gap:14px}
+  .bc-ctas{flex-direction:column;align-items:center}
+  .btn-wa,.btn-email{width:100%;justify-content:center}
+  .oh-price-display{padding:28px 20px}
+  .tl-item{padding:20px 16px}
+}
+@media(max-width:600px){
+  nav{padding:12px 16px}
+  .how-steps{grid-template-columns:1fr 1fr}
+  .timeline-strip{grid-template-columns:1fr}
+  .tl-item{border-right:none;border-bottom:1px solid var(--border)}
+  .tl-item:last-child{border-bottom:none}
+  .hero{padding:130px 16px 80px}
+  .hero-ctas{flex-direction:column;align-items:center}
+  .btn-primary,.btn-secondary{width:100%;text-align:center;justify-content:center}
+  .pricing-grid{gap:16px}
+  .price-card{padding:32px 24px}
+  .calc-result{grid-template-columns:1fr}
+  .official-hero{padding:36px 20px}
+  .big-cta{padding:40px 20px;margin:0 8px}
+  .comp-table{font-size:11px}
+  .comp-table th,.comp-table td{padding:10px 12px}
+  .who-card{padding:20px}
+  .footer-links{flex-wrap:wrap;gap:16px}
 }
 </style>
 </head>
@@ -306,7 +344,7 @@ footer{background:var(--s1);border-top:1px solid var(--border);padding:40px 60px
     <div class="h-stat"><div class="h-stat-num" style="color:var(--red)">10</div><div class="h-stat-label">Slots Per Service</div></div>
     <div class="h-stat"><div class="h-stat-num" style="color:var(--gold)">20%</div><div class="h-stat-label">Max Profit Margin</div></div>
     <div class="h-stat"><div class="h-stat-num" style="color:var(--green)">60</div><div class="h-stat-label">Day Pilot Period</div></div>
-    <div class="h-stat"><div class="h-stat-num" style="color:var(--gold)">30</div><div class="h-stat-label">Official Partners UAE</div></div>
+    <div class="h-stat"><div class="h-stat-num" style="color:var(--gold)">10</div><div class="h-stat-label">Official Partners UAE</div></div>
   </div>
 </section>
 
@@ -366,27 +404,27 @@ footer{background:var(--s1);border-top:1px solid var(--border);padding:40px 60px
       <div class="how-step reveal reveal-delay-1">
         <div class="hs-num">01</div>
         <div class="hs-title">You Onboard</div>
-        <div class="hs-sub">Choose your tier — AED 6K or 10K. Get access to Digital Brand's full service catalogue & partner tools.</div>
+        <div class="hs-sub">Choose your tier — AED 6K or 10K. Agreement signed, invoice issued. You're live as a Digital Brand partner.</div>
       </div>
       <div class="how-step reveal reveal-delay-2">
         <div class="hs-num">02</div>
-        <div class="hs-title">You Sell</div>
-        <div class="hs-sub">Pitch Digital Brand services to your clients or community. Use our marketing assets, pricing sheets & scripts.</div>
+        <div class="hs-title">Proposal → Invoice</div>
+        <div class="hs-sub">You bring the client. We send a proposal, convert to invoice. Client pays — project starts immediately.</div>
       </div>
       <div class="how-step reveal reveal-delay-3">
         <div class="hs-num">03</div>
-        <div class="hs-title">Client Pays You</div>
-        <div class="hs-sub">Collect payment at your price. You retain your markup. Pass the delivery order to Digital Brand.</div>
+        <div class="hs-title">Or Default Package</div>
+        <div class="hs-sub">Client selects any standard package, makes payment directly. No back-and-forth — project kicks off same day.</div>
       </div>
       <div class="how-step reveal reveal-delay-4">
         <div class="hs-num">04</div>
         <div class="hs-title">We Deliver</div>
-        <div class="hs-sub">Digital Brand executes the project at our wholesale rate. You earn 10%–20% on every single delivery.</div>
+        <div class="hs-sub">Digital Brand executes the project end-to-end. You stay client-facing. We handle everything behind the scenes.</div>
       </div>
       <div class="how-step reveal reveal-delay-4">
         <div class="hs-num">05</div>
-        <div class="hs-title">60-Day Review</div>
-        <div class="hs-sub">At 60 days — settle balance, extend partnership, or convert to Official Partner for August 2026.</div>
+        <div class="hs-title">Monthly Payout</div>
+        <div class="hs-sub">First week of every subsequent month — your partner earnings are calculated and transferred. Transparent. On time.</div>
       </div>
     </div>
   </div>
@@ -414,9 +452,8 @@ footer{background:var(--s1);border-top:1px solid var(--border);padding:40px 60px
       <div class="pc-divider"></div>
       <ul class="pc-features">
         <li class="pc-feature"><span class="pf-check pfc-g">✓</span><span>Access to all 4 Digital Brand services at wholesale rates</span></li>
-        <li class="pc-feature"><span class="pf-check pfc-g">✓</span><span><strong style="color:var(--text)">10% profit margin</strong> on every project delivered</span></li>
+        <li class="pc-feature"><span class="pf-check pfc-g">✓</span><span><strong style="color:var(--text)">10% profit margin</strong> on every project — launch offer rate</span></li>
         <li class="pc-feature"><span class="pf-check pfc-g">✓</span><span>Up to 10 client onboardings per service category</span></li>
-        <li class="pc-feature"><span class="pf-check pfc-g">✓</span><span>Partner marketing kit (pricing sheets, scripts, assets)</span></li>
         <li class="pc-feature"><span class="pf-check pfc-g">✓</span><span>Dedicated WhatsApp support line</span></li>
         <li class="pc-feature"><span class="pf-check pfc-g">✓</span><span>60-day balance settlement — unused balance refunded</span></li>
         <li class="pc-feature"><span class="pf-check pfc-g">✓</span><span>Option to extend, upgrade, or convert to Official Partner</span></li>
@@ -439,9 +476,9 @@ footer{background:var(--s1);border-top:1px solid var(--border);padding:40px 60px
       <div class="pc-divider" style="background:var(--gold-b)"></div>
       <ul class="pc-features">
         <li class="pc-feature"><span class="pf-check pfc-gold">✓</span><span>Access to all 4 Digital Brand services at wholesale rates</span></li>
-        <li class="pc-feature"><span class="pf-check pfc-gold">✓</span><span><strong style="color:var(--gold)">20% profit margin</strong> on every project delivered</span></li>
+        <li class="pc-feature"><span class="pf-check pfc-gold">✓</span><span><strong style="color:var(--gold)">20% profit margin</strong> on every project — launch offer rate</span></li>
         <li class="pc-feature"><span class="pf-check pfc-gold">✓</span><span>Unlimited onboardings — <strong style="color:var(--text)">extendable</strong> if high enquiry volume</span></li>
-        <li class="pc-feature"><span class="pf-check pfc-gold">✓</span><span>Co-branded partner materials & landing page</span></li>
+        <li class="pc-feature"><span class="pf-check pfc-gold">✓</span><span>Co-branded materials available at additional cost on request</span></li>
         <li class="pc-feature"><span class="pf-check pfc-gold">✓</span><span>Priority Bijosh direct line — dedicated support</span></li>
         <li class="pc-feature"><span class="pf-check pfc-gold">✓</span><span>60-day balance settlement — unused balance refunded</span></li>
         <li class="pc-feature"><span class="pf-check pfc-gold">✓</span><span>Guaranteed slot in August 2026 Official Programme</span></li>
@@ -472,11 +509,11 @@ footer{background:var(--s1);border-top:1px solid var(--border);padding:40px 60px
           <th>Official Aug 2026 — AED 60,000</th>
         </tr></thead>
         <tbody>
-          <tr><td>Profit Margin</td><td>10%</td><td class="ct-gold col-highlight">20%</td><td class="ct-gold">Custom (20%+)</td></tr>
+          <tr><td>Profit Margin</td><td>10% <span style="font-size:11px;color:var(--muted)">(launch offer)</span></td><td class="ct-gold col-highlight">20% <span style="font-size:11px;color:var(--muted)">(launch offer)</span></td><td class="ct-gold">10% one-off &amp; retainers · 5% MRR</td></tr>
           <tr><td>Client Slots / Service</td><td>10</td><td class="col-highlight ct-gold">Extendable</td><td class="ct-gold">Unlimited</td></tr>
           <tr><td>Pilot Period</td><td>60 Days</td><td class="col-highlight">60 Days</td><td class="ct-gold">12 Months</td></tr>
           <tr><td>Balance Settlement</td><td class="ct-yes">✓ Unused refunded</td><td class="ct-yes col-highlight">✓ Unused refunded</td><td class="ct-yes">✓ Annual settlement</td></tr>
-          <tr><td>Co-branded Materials</td><td class="ct-no">—</td><td class="ct-yes col-highlight">✓ Included</td><td class="ct-yes">✓ Full suite</td></tr>
+          <tr><td>Co-branded Materials</td><td class="ct-no">—</td><td class="ct-no col-highlight">At additional cost</td><td class="ct-yes">✓ Full suite</td></tr>
           <tr><td>Priority Direct Access</td><td class="ct-no">—</td><td class="ct-yes col-highlight">✓ Direct line</td><td class="ct-yes">✓ Dedicated AM</td></tr>
           <tr><td>Aug 2026 Priority</td><td>First access</td><td class="ct-gold col-highlight">Guaranteed slot</td><td class="ct-gold">Foundation partner</td></tr>
           <tr><td>UAE Official Partner Listing</td><td class="ct-no">—</td><td class="ct-no col-highlight">—</td><td class="ct-yes">✓ Public listing</td></tr>
@@ -567,7 +604,7 @@ footer{background:var(--s1);border-top:1px solid var(--border);padding:40px 60px
     </div>
     <div class="reason-card reveal reveal-delay-2">
       <div class="reason-num">05</div>
-      <div class="reason-title">August 2026 Official Programme — limited 30 spots</div>
+      <div class="reason-title">August 2026 Official Programme — limited 10 spots</div>
       <div class="reason-desc">Pilot partners get first access and guaranteed slots in the official UAE partner programme at AED 60K. Get in early.</div>
     </div>
     <div class="reason-card reveal reveal-delay-3">
@@ -601,7 +638,7 @@ footer{background:var(--s1);border-top:1px solid var(--border);padding:40px 60px
     <div class="tl-item">
       <div class="tl-month">August 2026</div>
       <div class="tl-event">🏆 Official Launch</div>
-      <div class="tl-desc">30 Official Partners across UAE. AED 60,000 onboarding. Public partner listing. Full revenue-share model.</div>
+      <div class="tl-desc">10 Official Partners across UAE. AED 60,000 onboarding. Public partner listing. Full revenue-share model.</div>
     </div>
   </div>
 </div>
@@ -614,12 +651,13 @@ footer{background:var(--s1);border-top:1px solid var(--border);padding:40px 60px
     <div class="oh-grid">
       <div>
         <div style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:16px">Official UAE Partner · August 2026</div>
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,4vw,52px);line-height:1;margin-bottom:16px">30 PARTNERS.<br>ALL OF UAE.<br>ONE PROGRAMME.</div>
-        <div style="font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:28px">The Digital Brand Official Partner Programme is a 12-month revenue-share partnership across all UAE markets. Only 30 slots exist — nationwide. Pilot partners have first refusal. This is the programme serious business builders have been waiting for.</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,4vw,52px);line-height:1;margin-bottom:16px">10 PARTNERS.<br>ALL OF UAE.<br>ONE PROGRAMME.</div>
+        <div style="font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:28px">The Digital Brand Official Partner Programme is a 12-month revenue-share partnership across all UAE markets. Only 10 slots exist — nationwide. Pilot partners have first refusal. This is the programme serious business builders have been waiting for.</div>
         <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:32px">
           <li style="display:flex;align-items:center;gap:10px;font-size:14px"><span style="color:var(--gold)">◆</span> Public Digital Brand Partner Listing across UAE</li>
           <li style="display:flex;align-items:center;gap:10px;font-size:14px"><span style="color:var(--gold)">◆</span> Dedicated Account Manager + co-marketing budget</li>
-          <li style="display:flex;align-items:center;gap:10px;font-size:14px"><span style="color:var(--gold)">◆</span> 20%+ margin negotiated per volume tier</li>
+          <li style="display:flex;align-items:center;gap:10px;font-size:14px"><span style="color:var(--gold)">◆</span> <strong style="color:var(--gold)">10% margin</strong> on all one-off projects &amp; monthly retainers</li>
+          <li style="display:flex;align-items:center;gap:10px;font-size:14px"><span style="color:var(--gold)">◆</span> <strong style="color:var(--gold)">5% on MRR</strong> for every client onboarded on a recurring plan</li>
           <li style="display:flex;align-items:center;gap:10px;font-size:14px"><span style="color:var(--gold)">◆</span> Unlimited client onboarding across all services</li>
           <li style="display:flex;align-items:center;gap:10px;font-size:14px"><span style="color:var(--gold)">◆</span> Annual revenue settlement — unused balance refunded</li>
         </ul>
@@ -630,7 +668,7 @@ footer{background:var(--s1);border-top:1px solid var(--border);padding:40px 60px
         <div class="ohp-amount">60K</div>
         <div style="font-size:14px;color:var(--gold);font-family:'Syne',sans-serif;font-weight:600;margin-top:4px">AED</div>
         <div class="ohp-sub">12-month UAE-wide partnership · Revenue share model</div>
-        <div class="ohp-slots"><div class="slot-dot"></div> 30 slots · UAE-wide · Limited</div>
+        <div class="ohp-slots"><div class="slot-dot"></div> 10 slots · UAE-wide · Limited</div>
         <div style="margin-top:24px;padding:14px;background:var(--gold-d);border:1px solid var(--gold-b);border-radius:10px;font-size:13px;color:rgba(212,175,55,0.9)">
           ⭐ Pilot partners get <strong>first refusal</strong> and a reduced lock-in rate. Start as pilot now to secure your August slot.
         </div>
@@ -666,7 +704,7 @@ footer{background:var(--s1);border-top:1px solid var(--border);padding:40px 60px
     EARNING.
   </div>
   <p class="bc-sub reveal reveal-delay-1">
-    The UAE's AI brand-building market is worth billions. The pilot slots are filling. The August 2026 programme has 30 spots — nationwide. <strong>Every day you wait is a slot someone else takes.</strong>
+    The UAE's AI brand-building market is worth billions. The pilot slots are filling. The August 2026 programme has 10 spots — nationwide. <strong>Every day you wait is a slot someone else takes.</strong>
   </p>
   <div class="bc-ctas reveal reveal-delay-2">
     <a href="https://wa.me/971562860081?text=Hi%20Digital%20Brand%2C%20I%27m%20ready%20to%20apply%20for%20the%20Partner%20Programme.%20Please%20send%20me%20the%20partner%20agreement%20details." target="_blank" class="btn-wa">

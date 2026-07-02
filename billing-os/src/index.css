@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #dbe7ff;
+  --color-brand-200: #b8cfff;
+  --color-brand-300: #8bacff;
+  --color-brand-400: #5c82ff;
+  --color-brand-500: #3357f5;
+  --color-brand-600: #223fd1;
+  --color-brand-700: #1c31a8;
+  --color-brand-800: #1a2b85;
+  --color-brand-900: #19276b;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full;
+}

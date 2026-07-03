@@ -103,6 +103,7 @@ create index if not exists payments_invoice_id_idx on public.payments (invoice_i
 create or replace function public.set_updated_at()
 returns trigger
 language plpgsql
+set search_path = ''
 as $$
 begin
   new.updated_at = now();
@@ -126,6 +127,7 @@ create trigger set_updated_at before update on public.invoices
 create or replace function public.recalc_invoice_paid_amount()
 returns trigger
 language plpgsql
+set search_path = ''
 as $$
 declare
   target_invoice_id uuid;
@@ -240,8 +242,9 @@ create policy "payment_proofs_owner_delete" on storage.objects
     bucket_id = 'payment-proofs' and auth.uid()::text = (storage.foldername(name))[1]
   );
 
-create policy "company_logos_public_read" on storage.objects
-  for select using (bucket_id = 'company-logos');
+-- No SELECT policy needed for reads: the bucket itself is flagged `public`,
+-- so object URLs are served directly without an RLS check. Adding a broad
+-- SELECT policy here would additionally allow listing/enumerating all files.
 create policy "company_logos_owner_insert" on storage.objects
   for insert with check (
     bucket_id = 'company-logos' and auth.uid()::text = (storage.foldername(name))[1]
